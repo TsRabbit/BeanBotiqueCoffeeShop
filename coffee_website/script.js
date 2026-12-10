@@ -1,129 +1,121 @@
-let slides = document.querySelectorAll(".slide");
 
-let currentSlide = 0;
+document.addEventListener("DOMContentLoaded", function() {
 
-function showSlide() {
+    // =========================
+    // HOME PAGE SLIDER
+    // =========================
 
-    slides[currentSlide].classList.remove("active");
+    let slides = document.querySelectorAll(".slide");
+    let currentSlide = 0;
 
-    currentSlide++;
+    if (slides.length > 0) {
 
-    if (currentSlide >= slides.length) {
-        currentSlide = 0;
+        slides[0].classList.add("active");
+
+        function showSlide() {
+
+            slides[currentSlide].classList.remove("active");
+
+            currentSlide++;
+
+            if (currentSlide >= slides.length) {
+                currentSlide = 0;
+            }
+
+            slides[currentSlide].classList.add("active");
+        }
+
+        setInterval(showSlide, 4000);
     }
 
-    slides[currentSlide].classList.add("active");
-}
 
-setInterval(showSlide, 4000);
+    // =========================
+    // COFFEE CATEGORY FILTER
+    // =========================
 
+    let filterButtons = document.querySelectorAll(".filter-btn");
+    let products = document.querySelectorAll(".coffee-card");
+    let searchInput = document.getElementById("searchCoffee");
+    let noResult = document.getElementById("noResult");
 
-let filterButtons = document.querySelectorAll(".filter-btn");
-let products = document.querySelectorAll(".coffee-card");
-let searchInput = document.getElementById("searchCoffee");
+    function filterProducts() {
 
-let cartCount = 0;
+        if (filterButtons.length === 0 || !searchInput) {
+            return;
+        }
 
-// Category Filter
+        let activeButton = document.querySelector(".filter-btn.active");
+        let category = activeButton ? activeButton.dataset.category : "all";
 
-filterButtons.forEach(button => {
+        let search = searchInput.value.toLowerCase();
+        let found = 0;
 
-    button.addEventListener("click", function() {
+        products.forEach(function(product) {
 
-        filterButtons.forEach(btn => {
-            btn.classList.remove("active");
+            let productText = product.innerText.toLowerCase();
+
+            let matchCategory =
+                category === "all" ||
+                product.dataset.category === category;
+
+            let matchSearch = productText.includes(search);
+
+            if (matchCategory && matchSearch) {
+                product.style.display = "block";
+                found++;
+            } else {
+                product.style.display = "none";
+            }
+
         });
 
-        this.classList.add("active");
-
-        filterProducts();
-
-    });
-
-});
-
-function filterByTag (){
-    const data_category = document.querySelectorAll(".data_category")
-    // console.log(data_category);
-       products.forEach(product => {
-
-        let productText = product.innerText.toLowerCase();
-
-        let data =
-            data_category === "all" || product.dataset.category === category;
-
-        let matchSearch = productText.includes(search);
-
-        if (matchCategory && matchSearch) {
-            product.style.display = "block";
-            found++;
-        } else {
-            product.style.display = "none";
+        if (noResult) {
+            noResult.style.display = found === 0 ? "block" : "none";
         }
+    }
+
+    filterButtons.forEach(function(button) {
+
+        button.addEventListener("click", function() {
+
+            filterButtons.forEach(function(btn) {
+                btn.classList.remove("active");
+            });
+
+            this.classList.add("active");
+
+            filterProducts();
+        });
 
     });
 
-    document.getElementById("noResult").style.display =
-        found === 0 ? "block" : "none";
-
-}
-
+    if (searchInput) {
+        searchInput.addEventListener("input", filterProducts);
+    }
 
 
-// Search Coffee
+    // =========================
+    // ADD TO BAG
+    // =========================
 
-searchInput.addEventListener("input", filterProducts);
+    let addButtons = document.querySelectorAll(".add-btn");
+    let cartCount = 0;
 
-function filterProducts() {
+    addButtons.forEach(function(button) {
 
-    let category = document.querySelector(".filter-btn.active").dataset.category;
-    let search = searchInput.value.toLowerCase();
+        button.addEventListener("click", function() {
 
-    let found = 0;
+            cartCount++;
 
-    products.forEach(product => {
+            this.innerText = "Added ✓";
 
-        let productText = product.innerText.toLowerCase();
+            let cart = document.querySelector(".cart-count");
 
-        let matchCategory =
-            category === "all" || product.dataset.category === category;
+            if (cart) {
+                cart.innerText = cartCount;
+            }
 
-        let matchSearch = productText.includes(search);
-
-        if (matchCategory && matchSearch) {
-            product.style.display = "block";
-            found++;
-        } else {
-            product.style.display = "none";
-        }
+        });
 
     });
-
-    document.getElementById("noResult").style.display =
-        found === 0 ? "block" : "none";
-
-}
-
-
-// Add to Bag
-
-let addButtons = document.querySelectorAll(".add-btn");
-
-addButtons.forEach(button => {
-
-    button.addEventListener("click", function() {
-
-        cartCount++;
-
-        this.innerText = "Added ";
-
-        // Update cart count
-        let cart = document.querySelector(".cart-count");
-
-        if (cart) {
-            cart.innerText = cartCount;
-        }
-
-    });
-
 });
