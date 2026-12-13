@@ -1,58 +1,33 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Events - Bean Boutique</title>
 
+    <!-- Main CSS -->
     <link rel="stylesheet" href="./style.css">
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-    <!-- Swiper CSS -->
-    <link rel="stylesheet"
-    href="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.css">
-
-    <!-- Event Swiper styling -->
-    <style>
-        .eventSwiper {
-            display: block;
-            width: 100%;
-            overflow: hidden;
-        }
-
-        .eventSwiper .event-card {
-            flex: 0 0 auto;
-            height: auto;
-        }
-
-        .eventSwiper::part(button-prev),
-        .eventSwiper::part(button-next) {
-            color: #43291d;
-        }
-
-        .eventSwiper::part(button-prev):hover,
-        .eventSwiper::part(button-next):hover {
-            color: #9a6e3c;
-        }
-    </style>
 </head>
 
 <body>
 
-    <!-- HEADER -->
+    <!-- =========================
+         HEADER
+    ========================== -->
+
     <header class="header">
-        <div>
-            <div class="brand">
-                <span class="brand-logo">☕</span>
-                <span>
-                    Bean Boutique
-                    <small>COFFEE · COMMUNITY· CRAFT</small>
-                </span>
-            </div>
+
+        <div class="brand">
+            <span class="brand-logo">☕</span>
+
+            <span>
+                Bean Boutique
+                <small>COFFEE · COMMUNITY · CRAFT</small>
+            </span>
         </div>
 
         <div class="nav-text">
@@ -75,31 +50,41 @@
                 <span class="cart-count">0</span>
             </div>
         </div>
+
     </header>
 
 
-    <!-- HERO SECTION -->
+    <!-- =========================
+         HERO SECTION
+    ========================== -->
+
     <section class="event-hero">
 
         <div class="hero-content">
+
             <p>OUR EVENTS</p>
 
-            <h1>Sip. Learn. <i>Connect.</i></h1>
+            <h1>Sip. Learn. <i>Connect</i></h1>
 
             <h3>
                 Join our workshops, tastings, and special events
                 <br>
                 and be part of the Bean Boutique community.
             </h3>
+
         </div>
 
     </section>
 
 
-    <!-- UPCOMING EVENTS -->
+    <!-- =========================
+         UPCOMING EVENTS
+    ========================== -->
+
     <section class="upcoming-events">
 
         <div class="section-heading">
+
             <div>
                 <p>UPCOMING EVENTS</p>
 
@@ -109,10 +94,12 @@
                     Discover our exciting events and reserve your spot.
                 </span>
             </div>
+
         </div>
 
 
-        <!-- EVENT SWIPER -->
+        <!-- EVENT SLIDER -->
+
         <swiper-container
             class="eventSwiper"
             slides-per-view="3"
@@ -124,30 +111,32 @@
         >
 
             <!-- EVENT 1 -->
+
             <swiper-slide class="event-card">
 
                 <div class="event-image">
+
                     <img src="../Image/latteeartworkshop.png"
-                    alt="Latte Art Workshop">
+                         alt="Latte Art Workshop">
 
                     <div class="event-date">
                         <span>JAN</span>
                         <strong>14</strong>
                         <span>SAT</span>
                     </div>
+
                 </div>
 
                 <div class="event-info">
-                    <h3>
-                        <i class="fa-solid fa-mug-hot"></i>
-                        Latte Art Workshop
-                    </h3>
+
+                    <h3>Latte Art Workshop</h3>
 
                     <p>
                         Learn the art of latte art and create beautiful designs.
                     </p>
 
                     <div class="event-details">
+
                         <span>
                             <i class="fa-regular fa-clock"></i>
                             10:00 AM - 12:00 PM
@@ -157,43 +146,41 @@
                             <i class="fa-solid fa-location-dot"></i>
                             Bean Boutique Main Store
                         </span>
+
                     </div>
 
-                    <button class="register-btn"
-                    data-event="Latte Art Workshop">
-                        Register Now
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </button>
                 </div>
 
             </swiper-slide>
 
 
             <!-- EVENT 2 -->
+
             <swiper-slide class="event-card">
 
                 <div class="event-image">
+
                     <img src="../Image/CoffeeTastingExperience.png"
-                    alt="Coffee Tasting Experience">
+                         alt="Coffee Tasting Experience">
 
                     <div class="event-date">
                         <span>JAN</span>
                         <strong>20</strong>
                         <span>FRI</span>
                     </div>
+
                 </div>
 
                 <div class="event-info">
-                    <h3>
-                        <i class="fa-solid fa-seedling"></i>
-                        Coffee Tasting Experience
-                    </h3>
+
+                    <h3>Coffee Tasting Experience</h3>
 
                     <p>
                         Explore different coffee beans and discover unique flavours.
                     </p>
 
                     <div class="event-details">
+
                         <span>
                             <i class="fa-regular fa-clock"></i>
                             2:00 PM - 4:00 PM
@@ -203,43 +190,41 @@
                             <i class="fa-solid fa-location-dot"></i>
                             Bean Boutique Café
                         </span>
+
                     </div>
 
-                    <button class="register-btn"
-                    data-event="Coffee Tasting Experience">
-                        Register Now
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </button>
                 </div>
 
             </swiper-slide>
 
 
             <!-- EVENT 3 -->
+
             <swiper-slide class="event-card">
 
                 <div class="event-image">
+
                     <img src="../Image/Live MusicandCoffeeNight.png"
-                    alt="Live Music and Coffee Night">
+                         alt="Live Music and Coffee Night">
 
                     <div class="event-date">
                         <span>JAN</span>
                         <strong>27</strong>
                         <span>FRI</span>
                     </div>
+
                 </div>
 
                 <div class="event-info">
-                    <h3>
-                        <i class="fa-solid fa-music"></i>
-                        Live Music & Coffee Night
-                    </h3>
+
+                    <h3>Live Music & Coffee Night</h3>
 
                     <p>
                         Enjoy live music with your favourite coffee.
                     </p>
 
                     <div class="event-details">
+
                         <span>
                             <i class="fa-regular fa-clock"></i>
                             7:00 PM - 9:00 PM
@@ -249,43 +234,41 @@
                             <i class="fa-solid fa-location-dot"></i>
                             Bean Boutique Café
                         </span>
+
                     </div>
 
-                    <button class="register-btn"
-                    data-event="Live Music & Coffee Night">
-                        Register Now
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </button>
                 </div>
 
             </swiper-slide>
 
 
             <!-- EVENT 4 -->
+
             <swiper-slide class="event-card">
 
                 <div class="event-image">
+
                     <img src="../Image/CoffeeBrewingClass.png"
-                    alt="Coffee Brewing Class">
+                         alt="Coffee Brewing Class">
 
                     <div class="event-date">
                         <span>JAN</span>
                         <strong>28</strong>
                         <span>SAT</span>
                     </div>
+
                 </div>
 
                 <div class="event-info">
-                    <h3>
-                        <i class="fa-solid fa-filter"></i>
-                        Coffee Brewing Class
-                    </h3>
+
+                    <h3>Coffee Brewing Class</h3>
 
                     <p>
                         Learn simple techniques to brew the perfect cup of coffee.
                     </p>
 
                     <div class="event-details">
+
                         <span>
                             <i class="fa-regular fa-clock"></i>
                             10:00 AM - 12:00 PM
@@ -295,43 +278,41 @@
                             <i class="fa-solid fa-location-dot"></i>
                             Main Store
                         </span>
+
                     </div>
 
-                    <button class="register-btn"
-                    data-event="Coffee Brewing Class">
-                        Register Now
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </button>
                 </div>
 
             </swiper-slide>
 
 
             <!-- EVENT 5 -->
+
             <swiper-slide class="event-card">
 
                 <div class="event-image">
+
                     <img src="../Image/CoffeeBeanWorkshop.png"
-                    alt="Coffee Bean Workshop">
+                         alt="Coffee Bean Workshop">
 
                     <div class="event-date">
                         <span>FEB</span>
                         <strong>03</strong>
                         <span>SAT</span>
                     </div>
+
                 </div>
 
                 <div class="event-info">
-                    <h3>
-                        <i class="fa-solid fa-mug-saucer"></i>
-                        Coffee Bean Workshop
-                    </h3>
+
+                    <h3>Coffee Bean Workshop</h3>
 
                     <p>
                         Discover coffee origins, roasting and different bean types.
                     </p>
 
                     <div class="event-details">
+
                         <span>
                             <i class="fa-regular fa-clock"></i>
                             1:00 PM - 3:00 PM
@@ -341,43 +322,41 @@
                             <i class="fa-solid fa-location-dot"></i>
                             Bean Boutique Café
                         </span>
+
                     </div>
 
-                    <button class="register-btn"
-                    data-event="Coffee Bean Workshop">
-                        Register Now
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </button>
                 </div>
 
             </swiper-slide>
 
 
             <!-- EVENT 6 -->
+
             <swiper-slide class="event-card">
 
                 <div class="event-image">
+
                     <img src="../Image/CoffeeandDessertPairing.png"
-                    alt="Coffee and Dessert Pairing">
+                         alt="Coffee and Dessert Pairing">
 
                     <div class="event-date">
                         <span>FEB</span>
                         <strong>10</strong>
                         <span>SAT</span>
                     </div>
+
                 </div>
 
                 <div class="event-info">
-                    <h3>
-                        <i class="fa-solid fa-cake-candles"></i>
-                        Coffee & Dessert Pairing
-                    </h3>
+
+                    <h3>Coffee & Dessert Pairing</h3>
 
                     <p>
                         Enjoy delicious desserts paired with special coffee.
                     </p>
 
                     <div class="event-details">
+
                         <span>
                             <i class="fa-regular fa-clock"></i>
                             3:00 PM - 5:00 PM
@@ -387,43 +366,41 @@
                             <i class="fa-solid fa-location-dot"></i>
                             Bean Boutique Café
                         </span>
+
                     </div>
 
-                    <button class="register-btn"
-                    data-event="Coffee & Dessert Pairing">
-                        Register Now
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </button>
                 </div>
 
             </swiper-slide>
 
 
             <!-- EVENT 7 -->
+
             <swiper-slide class="event-card">
 
                 <div class="event-image">
+
                     <img src="../Image/BeginnerBaristaTraining.png"
-                    alt="Beginner Barista Training">
+                         alt="Beginner Barista Training">
 
                     <div class="event-date">
                         <span>FEB</span>
                         <strong>17</strong>
                         <span>SAT</span>
                     </div>
+
                 </div>
 
                 <div class="event-info">
-                    <h3>
-                        <i class="fa-solid fa-user-tie"></i>
-                        Beginner Barista Training
-                    </h3>
+
+                    <h3>Beginner Barista Training</h3>
 
                     <p>
                         Build your barista skills and learn coffee preparation.
                     </p>
 
                     <div class="event-details">
+
                         <span>
                             <i class="fa-regular fa-clock"></i>
                             9:00 AM - 12:00 PM
@@ -433,43 +410,41 @@
                             <i class="fa-solid fa-location-dot"></i>
                             Main Store
                         </span>
+
                     </div>
 
-                    <button class="register-btn"
-                    data-event="Beginner Barista Training">
-                        Register Now
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </button>
                 </div>
 
             </swiper-slide>
 
 
             <!-- EVENT 8 -->
+
             <swiper-slide class="event-card">
 
                 <div class="event-image">
+
                     <img src="../Image/CoffeeCommunityDay.png"
-                    alt="Coffee Community Day">
+                         alt="Coffee Community Day">
 
                     <div class="event-date">
                         <span>FEB</span>
                         <strong>24</strong>
                         <span>SAT</span>
                     </div>
+
                 </div>
 
                 <div class="event-info">
-                    <h3>
-                        <i class="fa-solid fa-people-group"></i>
-                        Coffee Community Day
-                    </h3>
+
+                    <h3>Coffee Community Day</h3>
 
                     <p>
                         Meet coffee lovers and share your passion for coffee.
                     </p>
 
                     <div class="event-details">
+
                         <span>
                             <i class="fa-regular fa-clock"></i>
                             2:00 PM - 5:00 PM
@@ -479,13 +454,9 @@
                             <i class="fa-solid fa-location-dot"></i>
                             Bean Boutique Café
                         </span>
+
                     </div>
 
-                    <button class="register-btn"
-                    data-event="Coffee Community Day">
-                        Register Now
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </button>
                 </div>
 
             </swiper-slide>
@@ -495,39 +466,89 @@
     </section>
 
 
-    <!-- EVENT REGISTRATION -->
+    <!-- =========================
+         EVENT REGISTRATION
+    ========================== -->
+
     <section class="registration" id="registration">
 
+
+        <!-- BROWN SIDE PANEL -->
+
         <div class="registration-intro">
+
             <p>EVENT REGISTRATION</p>
 
-            <h2>Join Our<br>Coffee Events</h2>
+            <h2>Join Our Coffee Events</h2>
 
             <span>
-                Fill in the form below to reserve your spot
-                for our upcoming events.
+                Choose your favourite events
+                and reserve your place with Bean Boutique.
             </span>
+
         </div>
 
 
+        <!-- REGISTRATION FORM -->
+
         <form class="registration-form" id="eventForm">
 
-            <div class="input-row">
+            <!-- FIRST NAME AND LAST NAME -->
 
-                <input type="text"
-                id="fullName"
-                placeholder="Full Name"
-                required>
+            <div class="name-row">
 
-                <input type="email"
-                id="email"
-                placeholder="Email Address"
-                required>
+                <div class="form-field">
+
+                    <label for="firstName">First Name</label>
+
+                    <input
+                        type="text"
+                        id="firstName"
+                        name="firstName"
+                        placeholder="First Name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-field">
+
+                    <label for="lastName">Last Name</label>
+
+                    <input
+                        type="text"
+                        id="lastName"
+                        name="lastName"
+                        placeholder="Last Name"
+                        required
+                    >
+
+                </div>
 
             </div>
 
 
-            <h3>
+            <!-- EMAIL -->
+
+            <div class="form-field email-field">
+
+                <label for="email">Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Email Address"
+                    required
+                >
+
+            </div>
+
+
+            <!-- EVENT SELECTION -->
+
+            <h3 class="event-select-title">
                 <i class="fa-regular fa-calendar-days"></i>
                 Select Your Events
             </h3>
@@ -536,8 +557,11 @@
             <div class="event-options">
 
                 <label>
-                    <input type="checkbox" name="events"
-                    value="Latte Art Workshop">
+                    <input
+                        type="checkbox"
+                        name="events"
+                        value="Latte Art Workshop"
+                    >
 
                     <span>
                         Latte Art Workshop
@@ -547,8 +571,11 @@
 
 
                 <label>
-                    <input type="checkbox" name="events"
-                    value="Coffee Tasting Experience">
+                    <input
+                        type="checkbox"
+                        name="events"
+                        value="Coffee Tasting Experience"
+                    >
 
                     <span>
                         Coffee Tasting Experience
@@ -558,8 +585,11 @@
 
 
                 <label>
-                    <input type="checkbox" name="events"
-                    value="Live Music & Coffee Night">
+                    <input
+                        type="checkbox"
+                        name="events"
+                        value="Live Music & Coffee Night"
+                    >
 
                     <span>
                         Live Music & Coffee Night
@@ -569,8 +599,11 @@
 
 
                 <label>
-                    <input type="checkbox" name="events"
-                    value="Coffee Brewing Class">
+                    <input
+                        type="checkbox"
+                        name="events"
+                        value="Coffee Brewing Class"
+                    >
 
                     <span>
                         Coffee Brewing Class
@@ -580,8 +613,11 @@
 
 
                 <label>
-                    <input type="checkbox" name="events"
-                    value="Coffee Bean Workshop">
+                    <input
+                        type="checkbox"
+                        name="events"
+                        value="Coffee Bean Workshop"
+                    >
 
                     <span>
                         Coffee Bean Workshop
@@ -591,8 +627,11 @@
 
 
                 <label>
-                    <input type="checkbox" name="events"
-                    value="Coffee & Dessert Pairing">
+                    <input
+                        type="checkbox"
+                        name="events"
+                        value="Coffee & Dessert Pairing"
+                    >
 
                     <span>
                         Coffee & Dessert Pairing
@@ -602,8 +641,11 @@
 
 
                 <label>
-                    <input type="checkbox" name="events"
-                    value="Beginner Barista Training">
+                    <input
+                        type="checkbox"
+                        name="events"
+                        value="Beginner Barista Training"
+                    >
 
                     <span>
                         Beginner Barista Training
@@ -613,8 +655,11 @@
 
 
                 <label>
-                    <input type="checkbox" name="events"
-                    value="Coffee Community Day">
+                    <input
+                        type="checkbox"
+                        name="events"
+                        value="Coffee Community Day"
+                    >
 
                     <span>
                         Coffee Community Day
@@ -625,87 +670,142 @@
             </div>
 
 
-            <p class="safe-message">
-                <i class="fa-solid fa-lock"></i>
-                Your information is safe with us.
-            </p>
-
+            <!-- REGISTER BUTTON -->
 
             <button type="submit" class="submit-btn">
+
                 Register Now
+
                 <i class="fa-solid fa-arrow-right"></i>
+
             </button>
+
+
+            <!-- SECURITY MESSAGE -->
+
+            <p class="safe-message">
+
+                <i class="fa-solid fa-lock"></i>
+
+                Your information is safe with us.
+
+            </p>
 
         </form>
 
     </section>
 
 
-    <!-- FOOTER -->
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
     <footer class="footer">
 
         <div class="footer-container">
 
+
+            <!-- BRAND -->
+
             <div class="footer-brand">
+
                 <div class="brand">
+
                     <span class="brand-logo">☕</span>
 
                     <span>
                         Bean Boutique
                         <small>COFFEE · COMMUNITY · CRAFT</small>
                     </span>
+
                 </div>
 
-                <p>Thoughtful coffee for everyday rituals.</p>
+                <p>
+                    Thoughtful coffee for everyday rituals.
+                </p>
+
             </div>
 
 
+            <!-- QUICK LINKS -->
+
             <div class="footer-links">
+
                 <h4>Quick Links</h4>
 
-                <a href="index.html">Home</a>
-                <a href="coffee.html">Coffee</a>
-                <a href="equipment.html">Equipment</a>
-                <a href="events.html">Events</a>
-                <a href="offers.html">Offers</a>
+                <a href="./home.html">Home</a>
+                <a href="./coffee.html">Coffee</a>
+                <a href="./equipment.html">Equipment</a>
+                <a href="./event.html">Events</a>
+                <a href="./Offer.html">Offers</a>
+
             </div>
 
+
+            <!-- SUPPORT -->
 
             <div class="footer-links">
+
                 <h4>Support</h4>
 
-                <a href="contact.html">Contact Us</a>
-                <a href="faqs.html">FAQs</a>
-                <a href="shipping.html">Shipping & Returns</a>
-                <a href="privacy.html">Privacy Policy</a>
-                <a href="terms.html">Terms & Conditions</a>
+                <a href="./contactus.html">Contact Us</a>
+                <a href="#">FAQs</a>
+                <a href="#">Shipping & Returns</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+
             </div>
 
 
+            <!-- SOCIAL MEDIA -->
+
             <div class="footer-social">
+
                 <h4>Follow Us</h4>
 
                 <div class="social-icons">
-                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
-                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
-                    <a href="#"><i class="fa-brands fa-pinterest"></i></a>
+
+                    <a href="#">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="fa-brands fa-facebook"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+
+                    <a href="#">
+                        <i class="fa-brands fa-pinterest"></i>
+                    </a>
+
                 </div>
+
             </div>
 
 
+            <!-- NEWSLETTER -->
+
             <div class="footer-newsletter">
+
                 <h4>Join Our Coffee Community</h4>
 
                 <form class="newsletter-form">
-                    <input type="email"
-                    placeholder="Your email address"
-                    required>
+
+                    <input
+                        type="email"
+                        placeholder="Your email address"
+                        required
+                    >
 
                     <button type="submit">
                         <i class="fa-solid fa-arrow-right"></i>
                     </button>
+
                 </form>
+
             </div>
 
         </div>
@@ -713,11 +813,45 @@
     </footer>
 
 
-    <!-- Swiper Element -->
+    <!-- =========================
+         SCRIPTS
+    ========================== -->
+
+    <!-- Swiper -->
     <script src="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-element-bundle.min.js"></script>
 
-    <!-- Website JavaScript -->
-    <script src="event.js"></script>
+    <!-- Existing Event JavaScript -->
+    <script src="./event.js"></script>
+
+
+    <!-- Event Form Validation -->
+
+    <script>
+
+        const eventForm = document.getElementById("eventForm");
+
+        eventForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const selectedEvents = document.querySelectorAll(
+                'input[name="events"]:checked'
+            );
+
+            if (selectedEvents.length === 0) {
+
+                alert("Please select at least one event.");
+
+                return;
+            }
+
+            alert("Thank you! Your event registration has been received.");
+
+            eventForm.reset();
+
+        });
+
+    </script>
 
 </body>
 </html>

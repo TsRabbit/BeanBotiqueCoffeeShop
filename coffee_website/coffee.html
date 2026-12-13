@@ -1,518 +1,529 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Coffee - Bean Boutique</title>
-    <link rel="stylesheet" href="./style.css">
-</head>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
 
-<body>
-
-    <!-- Header -->
+  <body>
     <header class="header">
-        <div>
-            <div class="brand">
-                <span class="brand-logo">☕</span>
-                <span>
-                    Bean Boutique
-                    <small>COFFEE · COMMUNITY · CRAFT</small>
-                </span>
-            </div>
+      <div>
+        <div class="brand">
+          <span class="brand-logo">☕</span>
+          <span>
+            Bean Boutique
+            <small>COFFEE · COMMUNITY · CRAFT</small>
+          </span>
         </div>
+      </div>
 
-        <div class="nav-text">
-            <ul>
-                <li><a href="./home.html">Home</a></li>
-                <li class="nav-line"><a href="./coffee.html">Coffee</a></li>
-                <li><a href="./equipment.html">Equipment</a></li>
-                <li><a href="./event.html">Event</a></li>
-                <li><a href="./Offer.html">Offer</a></li>
-                <li><a href="./contactus.html">Contact Us</a></li>
-            </ul>
-        </div>
+      <nav class="nav-text">
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li class="nav-line"><a href="coffee.html">Coffee</a></li>
+          <li><a href="equipment.html">Equipment</a></li>
+          <li><a href="event.html">Event</a></li>
+          <li><a href="Offer.html">Offer</a></li>
+          <li><a href="contactus.html">Contact Us</a></li>
+        </ul>
+      </nav>
 
-        <div class="icons">
-            <i class="fa-brands fa-sistrix"></i>
-            <i class="fa-regular fa-user"></i>
-            <div class="cart-icon">
-                <i class="fa-solid fa-cart-shopping"></i>
-                <span class="cart-count">0</span>
-            </div>
+      <div class="icons">
+        <i class="fa-brands fa-sistrix" aria-hidden="true"></i>
+        <i class="fa-regular fa-user" aria-hidden="true"></i>
+        <div class="cart-icon">
+          <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+          <span class="cart-count">0</span>
         </div>
+      </div>
     </header>
 
-
-    <!-- Coffee Slider -->
     <section class="coffee-slider">
-
-        <div class="slide active">
-            <img src="../Image/Coffeebean.png" alt="Coffee Beans">
-            <div class="slide-content">
-                <p>FRESHLY ROASTED, READY FOR YOU</p>
-                <h1>Meet the <i>beans.</i></h1>
-                <h3>Discover rich aromas and carefully selected coffee beans.</h3>
-            </div>
+      <div class="slide active">
+        <img src="../Image/Coffeebean.png" alt="Coffee Beans" />
+        <div class="slide-content">
+          <p>FRESHLY ROASTED, READY FOR YOU</p>
+          <h1>Meet the <i>beans</i></h1>
+          <h3>Discover rich aromas and carefully selected coffee beans.</h3>
         </div>
-
-        <div class="slide">
-            <img src="../Image/coffeemenu.png" alt="Coffee Menu">
-            <div class="slide-content">
-                <p>MADE FOR YOUR EVERY MOMENT</p>
-                <h1>Your daily <i>coffee fix.</i></h1>
-                <h3>Find your perfect cup and enjoy every sip.</h3>
-            </div>
+      </div>
+      <div class="slide">
+        <img src="../Image/coffeemenu.png" alt="Coffee Menu" />
+        <div class="slide-content">
+          <p>MADE FOR YOUR EVERY MOMENT</p>
+          <h1>Your daily <i>coffee fix</i></h1>
+          <h3>Find your perfect cup and enjoy every sip.</h3>
         </div>
-
-        <div class="slide">
-            <img src="../Image/Breads.png" alt="Coffee Snacks">
-            <div class="slide-content">
-                <p>FRESHLY BAKED, ALWAYS DELICIOUS</p>
-                <h1>Sweet little <i>moments.</i></h1>
-                <h3>Enjoy delicious treats with your favourite coffee.</h3>
-            </div>
+      </div>
+      <div class="slide">
+        <img src="../Image/Breads.png" alt="Coffee Snacks" />
+        <div class="slide-content">
+          <p>FRESHLY BAKED, ALWAYS DELICIOUS</p>
+          <h1>Sweet little <i>moments</i></h1>
+          <h3>Enjoy delicious treats with your favourite coffee.</h3>
         </div>
-
+      </div>
     </section>
 
-
-    <!-- Coffee Products -->
     <section class="coffee-products">
-
-        <!-- Category and Search -->
-        <div class="coffee-filter">
-
-            <div class="category-buttons">
-                <button class="filter-btn active" data-category="all">Shop All</button>
-                <button class="filter-btn" data-category="blend">The Beans</button>
-                <button class="filter-btn" data-category="single">The Drinks</button>
-                <button class="filter-btn" data-category="decaf">The Bakery</button>
-            </div>
-
-            <input type="text" id="searchCoffee"
-                placeholder="Search coffee, tasting notes...">
-
+      <div class="coffee-filter">
+        <div class="category-buttons">
+          <button class="filter-btn active" data-category="all">
+            Shop All
+          </button>
+          <button class="filter-btn" data-category="blend">The Beans</button>
+          <button class="filter-btn" data-category="single">The Drinks</button>
+          <button class="filter-btn" data-category="decaf">The Bakery</button>
         </div>
 
-        <p class="search-hint">
-            Try searching: chocolate, floral, espresso...
-        </p>
-        <!-- Coffee Grid -->
-        <div class="coffee-grid">
-            <!-- Product 1 -->
-            <div class="coffee-card data_category" data-category="blend">
-                <img src="../Image/espresso_png.png" alt="Neighbourhood House">
+        <input
+          type="text"
+          id="searchCoffee"
+          placeholder="Search coffee, tasting notes..."
+        />
+      </div>
 
-                <div class="coffee-info">
-                    <p class="coffee-type">SIGNATURE BLEND</p>
-                    <h2>Espresso</h2>
+      <p class="search-hint">Explore coffee, pastries & more...</p>
 
-                    <p class="description">
-                        Comforting and balanced with a smooth finish.
-                    </p>
+      <div class="coffee-grid">
 
-                    <p><b>Tasting notes</b> Chocolate · Caramel · Almond</p>
-                    <p><b>Best brewed</b> Espresso / Moka pot</p>
-
-                    <div class="coffee-bottom">
-                        <b>MMK 25,000</b>
-                        <button class="add-btn">Add to bag +</button>
-                    </div>
-                </div>
+        <div class="coffee-card" data-category="single">
+          <img src="../Image/latte_png.png" alt="Latte" />
+          <div class="coffee-info">
+            <p class="coffee-type">SINGLE ORIGIN</p>
+            <h2>Latte</h2>
+            <p class="description">
+              Smooth, creamy coffee with a naturally sweet finish.
+            </p>
+            <p><b>Tasting notes</b> Chocolate · Cream · Honey</p>
+            <p><b>Best brewed</b> Hot / Iced Latte</p>
+            <div class="coffee-bottom">
+              <b>$ 15 </b>
+              <button class="add-btn" data-name="Latte" data-price="30000">
+                Add to bag +
+              </button>
             </div>
-            <!-- Product 2 -->
-            <div class="coffee-card data_category" data-category="single">
-                <img src="../Image/latte_png.png" alt="Highland Bloom">
-
-                <div class="coffee-info">
-                    <p class="coffee-type">SINGLE ORIGIN</p>
-                    <h2>Latte</h2>
-
-                    <p class="description">
-                        Bright, fragrant coffee with a gentle sweetness.
-                    </p>
-
-                    <p><b>Tasting notes</b> Citrus · Jasmine · Honey</p>
-                    <p><b>Best brewed</b> Pour-over / Filter</p>
-
-                    <div class="coffee-bottom">
-                        <b>MMK 30,000</b>
-                        <button class="add-btn">Add to bag +</button>
-                    </div>
-                </div>
-            </div>
-            <!-- Product 3 -->
-            <div class="coffee-card data_category" data-category="blend">
-                <img src="../Image/Mini Cheese Danish_png.png" alt="Midnight Roast">
-
-                <div class="coffee-info">
-                    <p class="coffee-type">DARK ROAST</p>
-                    <h2>Mini Cheese Danish</h2>
-
-                    <p class="description">
-                        Full-bodied and bold for a rich daily brew.
-                    </p>
-
-                    <p><b>Tasting notes</b> Cocoa · Spice · Brown sugar</p>
-                    <p><b>Best brewed</b> Espresso / French press</p>
-
-                    <div class="coffee-bottom">
-                        <b>MMK 28,000</b>
-                        <button class="add-btn">Add to bag +</button>
-                    </div>
-                </div>
-            </div>
-            <!-- Product 4 -->
-            <div class="coffee-card data_category" data-category="decaf">
-                <img src="../Image/postres_bz_png.png" alt="Soft Morning">
-
-                <div class="coffee-info">
-                    <p class="coffee-type">DECAF COFFEE</p>
-                    <h2>Postres</h2>
-
-                    <p class="description">
-                        Smooth and mellow coffee for a relaxing moment.
-                    </p>
-
-                    <p><b>Tasting notes</b> Vanilla · Cocoa · Nuts</p>
-                    <p><b>Best brewed</b> Filter / French press</p>
-
-                    <div class="coffee-bottom">
-                        <b>MMK 26,000</b>
-                        <button class="add-btn">Add to bag +</button>
-                    </div>
-                </div>
-            </div>
-            <!-- Product 5 - Add your next product here -->
-            <div class="coffee-card data_category" data-category="blend">
-                <img src="../Image/americano_png.png" alt="Coffee Product 5">
-
-                <div class="coffee-info">
-                    <p class="coffee-type">SIGNATURE BLEND</p>
-                    <h2>Americano</h2>
-
-                    <p class="description">
-                        Add your product description here.
-                    </p>
-
-                    <p><b>Tasting notes</b> Chocolate · Caramel</p>
-                    <p><b>Best brewed</b> Espresso / Filter</p>
-
-                    <div class="coffee-bottom">
-                        <b>MMK 27,000</b>
-                        <button class="add-btn">Add to bag +</button>
-                    </div>
-                </div>
-            </div>
-            <!-- Product 6 -->
-            <div class="coffee-card data_category" data-category="single">
-                <img src="../Image/cappucino_png.png" alt="Coffee Product 6">
-
-                <div class="coffee-info">
-                    <p class="coffee-type">COFFEE DRINK</p>
-                    <h2>Cappucino</h2>
-
-                    <p class="description">
-                        Add your product description here.
-                    </p>
-
-                    <p><b>Tasting notes</b> Sweet · Smooth</p>
-                    <p><b>Best brewed</b> Freshly prepared</p>
-
-                    <div class="coffee-bottom">
-                        <b>MMK 29,000</b>
-                        <button class="add-btn">Add to bag +</button>
-                    </div>
-                </div>
-            </div>
-                        <!-- Product 7 -->
-            <div class="coffee-card data_category" data-category="single">
-                <img src="../Image/hotchocolatelatte_png.png" alt="Coffee Product 6">
-
-                <div class="coffee-info">
-                    <p class="coffee-type">COFFEE DRINK</p>
-                    <h2>Hot Chocolate Latte</h2>
-
-                    <p class="description">
-                        Add your product description here.
-                    </p>
-
-                    <p><b>Tasting notes</b> Sweet · Smooth</p>
-                    <p><b>Best brewed</b> Freshly prepared</p>
-
-                    <div class="coffee-bottom">
-                        <b>MMK 29,000</b>
-                        <button class="add-btn">Add to bag +</button>
-                    </div>
-                </div>
-            </div>
-                             <!-- Product 8 -->
-            <div class="coffee-card data_category" data-category="single">
-                <img src="../Image/download (2)_png.png" alt="Coffee Product 6">
-
-                <div class="coffee-info">
-                    <p class="coffee-type">COFFEE DRINK</p>
-                    <h2>Product Name</h2>
-
-                    <p class="description">
-                        Add your product description here.
-                    </p>
-
-                    <p><b>Tasting notes</b> Sweet · Smooth</p>
-                    <p><b>Best brewed</b> Freshly prepared</p>
-
-                    <div class="coffee-bottom">
-                        <b>MMK 29,000</b>
-                        <button class="add-btn">Add to bag +</button>
-                    </div>
-                </div>
-            </div>
-                             <!-- Product 9 -->
-            <div class="coffee-card data_category" data-category="single">
-                <img src="../Image/Puff Pastry Fruit Tarts_ Easy Berry Dessert Idea_png.png" alt="Coffee Product 6">
-
-                <div class="coffee-info">
-                    <p class="coffee-type">COFFEE DRINK</p>
-                    <h2>Product Name</h2>
-
-                    <p class="description">
-                        Add your product description here.
-                    </p>
-
-                    <p><b>Tasting notes</b> Sweet · Smooth</p>
-                    <p><b>Best brewed</b> Freshly prepared</p>
-
-                    <div class="coffee-bottom">
-                        <b>MMK 29,000</b>
-                        <button class="add-btn">Add to bag +</button>
-                    </div>
-                </div>
-            </div>
-                             <!-- Product 10 -->
-            <div class="coffee-card data_category" data-category="single">
-                <img src="../Image/Cozy Up with Oritier's Artisan Roasted Coffee_png.png" alt="Coffee Product 6">
-
-                <div class="coffee-info">
-                    <p class="coffee-type">COFFEE DRINK</p>
-                    <h2>Product Name</h2>
-
-                    <p class="description">
-                        Add your product description here.
-                    </p>
-
-                    <p><b>Tasting notes</b> Sweet · Smooth</p>
-                    <p><b>Best brewed</b> Freshly prepared</p>
-
-                    <div class="coffee-bottom">
-                        <b>MMK 29,000</b>
-                        <button class="add-btn">Add to bag +</button>
-                    </div>
-                </div>
-            </div>
-            <!-- Product 11 -->
-            <div class="coffee-card data_category" data-category="single">
-                <img src="../Image/Rich Dark Roast Coffee Beans_ png.png" alt="Coffee Product 6">
-
-                <div class="coffee-info">
-                    <p class="coffee-type">COFFEE DRINK</p>
-                    <h2>Product Name</h2>
-
-                    <p class="description">
-                        Add your product description here.
-                    </p>
-
-                    <p><b>Tasting notes</b> Sweet · Smooth</p>
-                    <p><b>Best brewed</b> Freshly prepared</p>
-
-                    <div class="coffee-bottom">
-                        <b>MMK 29,000</b>
-                        <button class="add-btn">Add to bag +</button>
-                    </div>
-                </div>
-            </div>
-            <!-- Product 12 -->
-            <div class="coffee-card data_category" data-category="single">
-                <img src="../Image/Rich Aroma of Taromnat's Premium Arabica Coffee Beans_png.png" alt="Coffee Product 6">
-
-                <div class="coffee-info">
-                    <p class="coffee-type">COFFEE DRINK</p>
-                    <h2>Product Name</h2>
-
-                    <p class="description">
-                        Add your product description here.
-                    </p>
-
-                    <p><b>Tasting notes</b> Sweet · Smooth</p>
-                    <p><b>Best brewed</b> Freshly prepared</p>
-
-                    <div class="coffee-bottom">
-                        <b>MMK 29,000</b>
-                        <button class="add-btn">Add to bag +</button>
-                    </div>
-                </div>
-            </div>
-             <!-- Product 13 -->
-            <div class="coffee-card data_category" data-category="single">
-                <img src="../Image/bread_png.jpg" alt="Coffee Product 6">
-
-                <div class="coffee-info">
-                    <p class="coffee-type">COFFEE DRINK</p>
-                    <h2>Product Name</h2>
-
-                    <p class="description">
-                        Add your product description here.
-                    </p>
-
-                    <p><b>Tasting notes</b> Sweet · Smooth</p>
-                    <p><b>Best brewed</b> Freshly prepared</p>
-
-                    <div class="coffee-bottom">
-                        <b>MMK 29,000</b>
-                        <button class="add-btn">Add to bag +</button>
-                    </div>
-                </div>
-            </div>
-            <!-- Product 14 -->
-            <div class="coffee-card data_category" data-category="single">
-                <img src="../Image/ROSQUILLAS FRITAS DE LA ABUELA_png.png" alt="Coffee Product 6">
-
-                <div class="coffee-info">
-                    <p class="coffee-type">COFFEE DRINK</p>
-                    <h2>Product Name</h2>
-
-                    <p class="description">
-                        Add your product description here.
-                    </p>
-
-                    <p><b>Tasting notes</b> Sweet · Smooth</p>
-                    <p><b>Best brewed</b> Freshly prepared</p>
-
-                    <div class="coffee-bottom">
-                        <b>MMK 29,000</b>
-                        <button class="add-btn">Add to bag +</button>
-                    </div>
-                </div>
-            </div>
-                <!-- Product 15 -->
-            <div class="coffee-card data_category" data-category="single">
-                <img src="../Image/Indulge in Rich Morning Vibes with Phulman Smachen Specialty Coffee_png.png" alt="Coffee Product 6">
-
-                <div class="coffee-info">
-                    <p class="coffee-type">COFFEE DRINK</p>
-                    <h2>Product Name</h2>
-
-                    <p class="description">
-                        Add your product description here.
-                    </p>
-
-                    <p><b>Tasting notes</b> Sweet · Smooth</p>
-                    <p><b>Best brewed</b> Freshly prepared</p>
-
-                    <div class="coffee-bottom">
-                        <b>MMK 29,000</b>
-                        <button class="add-btn">Add to bag +</button>
-                    </div>
-                </div>
-            </div>
-                <!-- Product 16 -->
-            <div class="coffee-card data_category" data-category="single">
-                <img src="../Image/Brewnest Coffee Sachet Bag Mockup_png.png" alt="Coffee Product 6">
-
-                <div class="coffee-info">
-                    <p class="coffee-type drink">COFFEE DRINK</p>
-                    <h2>Product Name</h2>
-
-                    <p class="description">
-                        Add your product description here.
-                    </p>
-
-                    <p><b>Tasting notes</b> Sweet · Smooth</p>
-                    <p><b>Best brewed</b> Freshly prepared</p>
-
-                    <div class="coffee-bottom">
-                        <b>MMK 29,000</b>
-                        <button class="add-btn">Add to bag +</button>
-                    </div>
-                </div>
-            </div>
-
-
-
+          </div>
         </div>
 
-        <p id="noResult" style="display:none;">No products found.</p>
+        <div class="coffee-card" data-category="decaf">
+          <img
+            src="../Image/Mini Cheese Danish_png.png"
+            alt="Mini Cheese Danish"
+          />
+          <div class="coffee-info">
+            <p class="coffee-type">FRESH BAKERY</p>
+            <h2>Mini Cheese Danish</h2>
+            <p class="description">
+              Flaky pastry filled with smooth and creamy cheese.
+            </p>
+            <p><b>Tasting notes</b>  Butter · Cream Cheese · Sweetness</p>
+            <p><b>Best served</b> Warm with a flat white</p>
+            <div class="coffee-bottom">
+              <b>$ 10 </b>
+              <button
+                class="add-btn"
+                data-name="Mini Cheese Danish"
+                data-price="28000"
+              >
+                Add to bag +
+              </button>
+            </div>
+          </div>
+        </div>
 
+        <div class="coffee-card" data-category="decaf">
+          <img src="../Image/postres_bz_png.png" alt="Postres dessert" />
+          <div class="coffee-info">
+            <p class="coffee-type">FRESH BAKERY</p>
+            <h2>Postres</h2>
+            <p class="description">
+              Delightful sweet treats made for every little craving.
+            </p>
+            <p><b>Tasting notes</b> Sweet · Creamy · Rich</p>
+            <p><b>Best served</b> Chilled / Dessert Time</p>
+            <div class="coffee-bottom">
+              <b>$ 10 </b>
+              <button class="add-btn" data-name="Postres" data-price="26000">
+                Add to bag +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="coffee-card" data-category="single">
+          <img src="../Image/cappucino_png.png" alt="Cappuccino" />
+          <div class="coffee-info">
+            <p class="coffee-type">COFFEE DRINK</p>
+            <h2>Cappuccino</h2>
+            <p class="description">
+              Rich espresso topped with smooth milk and a delicate foam.
+            </p>
+            <p><b>Tasting notes</b> Cocoa · Cream · Nuts</p>
+            <p><b>Best brewed</b> Hot</p>
+            <div class="coffee-bottom">
+              <b>$ 15 </b>
+              <button class="add-btn" data-name="Cappuccino" data-price="29000">
+                Add to bag +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="coffee-card" data-category="single">
+          <img
+            src="../Image/hotchocolatelatte_png.png"
+            alt="Hot Chocolate Latte"
+          />
+          <div class="coffee-info">
+            <p class="coffee-type">COFFEE DRINK</p>
+            <h2>Hot Chocolate Latte</h2>
+            <p class="description">
+              Creamy chocolate with a rich and comforting sweetness.
+            </p>
+            <p><b>Tasting notes</b> Chocolate · Vanilla · Cream</p>
+            <p><b>Best brewed</b> Hot</p>
+            <div class="coffee-bottom">
+              <b>$ 15 </b>
+              <button
+                class="add-btn"
+                data-name="Hot Chocolate Latte"
+                data-price="29000"
+              >
+                Add to bag +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="coffee-card" data-category="single">
+          <img src="../Image/americano_png.png" alt="Mocha" />
+          <div class="coffee-info">
+            <p class="coffee-type">COFFEE DRINK</p>
+            <h2>Americano</h2>
+            <p class="description">
+              Bold espresso with a smooth, clean finish.
+            </p>
+            <p><b>Tasting notes</b> Cocoa · Nuts · Caramel</p>
+            <p><b>Best brewed</b> Hot / Iced</p>
+            <div class="coffee-bottom">
+              <b>$ 15 </b>
+              <button class="add-btn" data-name="Café Mocha" data-price="29000">
+                Add to bag +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="coffee-card" data-category="single">
+          <img
+            src="../Image/espresso_png.png"
+            alt="Fruit Tart"
+          />
+          <div class="coffee-info">
+            <p class="coffee-type">FRESH BAKERY</p>
+            <h2>Espresso</h2>
+            <p class="description">
+              A rich, concentrated coffee with a bold aroma.
+            </p>
+            <p><b>Tasting notes</b> Dark Chocolate · Nuts · Caramel</p>
+            <p><b>Best served</b>Freshly brewed</p>
+            <div class="coffee-bottom">
+              <b>$ 15 </b>
+              <button
+                class="add-btn"
+                data-name="Berry Fruit Tart"
+                data-price="29000"
+              >
+                Add to bag +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="coffee-card" data-category="blend">
+          <img
+            src="../Image/Cozy Up with Oritier's Artisan Roasted Coffee_png.png"
+            alt="Artisan Roast"
+          />
+          <div class="coffee-info">
+            <p class="coffee-type">SIGNATURE BLEND</p>
+            <h2>Artisan Roast</h2>
+            <p class="description">
+              Carefully roasted coffee with a balanced and aromatic taste.
+            </p>
+            <p><b>Tasting notes</b> Floral · Citrus · Honey</p>
+            <p><b>Best brewed</b>Pour-over / Filter</p>
+            <div class="coffee-bottom">
+              <b>$ 32 </b>
+              <button
+                class="add-btn"
+                data-name="Artisan Roast"
+                data-price="32000"
+              >
+                Add to bag +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="coffee-card" data-category="blend">
+          <img
+            src="../Image/Rich Dark Roast Coffee Beans_ png.png"
+            alt="Dark Roast Beans"
+          />
+          <div class="coffee-info">
+            <p class="coffee-type">DARK ROAST</p>
+            <h2>Rich Dark Roast</h2>
+            <p class="description">
+              Deep, bold coffee with a rich and smooth finish.
+            </p>
+            <p><b>Tasting notes</b> Dark Chocolate · Smoke · Nuts</p>
+            <p><b>Best brewed</b> French Press / Espresso</p>
+            <div class="coffee-bottom">
+              <b>$ 30 </b>
+              <button
+                class="add-btn"
+                data-name="Rich Dark Roast"
+                data-price="31000"
+              >
+                Add to bag +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="coffee-card" data-category="blend">
+          <img
+            src="../Image/Rich Aroma of Taromnat's Premium Arabica Coffee Beans_png.png"
+            alt="Premium Arabica"
+          />
+          <div class="coffee-info">
+            <p class="coffee-type">SINGLE ORIGIN</p>
+            <h2>Premium Arabica</h2>
+            <p class="description">
+              Premium coffee with a delicate aroma and smooth sweetness.
+            </p>
+            <p><b>Tasting notes</b> Citrus · Chocolate</p>
+            <p><b>Best brewed</b>  Pour-over / Filter</p>
+            <div class="coffee-bottom">
+              <b>$ 32 </b>
+              <button
+                class="add-btn"
+                data-name="Premium Arabica"
+                data-price="34000"
+              >
+                Add to bag +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="coffee-card" data-category="decaf">
+          <img src="../Image/bread_png.jpg" alt="Fresh Bread" />
+          <div class="coffee-info">
+            <p class="coffee-type">FRESH BAKERY</p>
+            <h2>Sourdough Loaf</h2>
+            <p class="description">Freshly baked bread with a crisp crust and soft center.</p>
+            <p><b>Tasting notes</b> Tangy · Rustic · Mild</p>
+            <p><b>Best served</b> Toasted / Freshly sliced</p>
+            <div class="coffee-bottom">
+              <b>$ 10 </b>
+              <button
+                class="add-btn"
+                data-name="Sourdough Loaf"
+                data-price="22000"
+              >
+                Add to bag +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="coffee-card" data-category="decaf">
+          <img src="../Image/download (2)_png.png" alt="Fresh Bread" />
+          <div class="coffee-info">
+            <p class="coffee-type">FRESH BAKERY</p>
+            <h2>Éclair Vanille</h2>
+            <p class="description">Light pastry filled with smooth vanilla cream.</p>
+            <p><b>Tasting notes</b> Vanilla · Cream · Butter</p>
+            <p><b>Best served</b> Chilled</p>
+            <div class="coffee-bottom">
+              <b>$ 12 </b>
+              <button
+                class="add-btn"
+                data-name="Sourdough Loaf"
+                data-price="22000"
+              >
+                Add to bag +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="coffee-card" data-category="decaf">
+          <img src="../Image/Puff Pastry Fruit Tarts_ Easy Berry Dessert Idea_png.png" alt="Fresh Bread" />
+          <div class="coffee-info">
+            <p class="coffee-type">FRESH BAKERY</p>
+            <h2>Puff Pastry Fruit Tarts</h2>
+            <p class="description">Crispy pastry topped with fresh fruits and creamy filling.</p>
+            <p><b>Tasting notes</b> Fruity · Creamy · Buttery</p>
+            <p><b>Best served</b> Fresh / Chilled</p>
+            <div class="coffee-bottom">
+              <b>$ 12 </b>
+              <button
+                class="add-btn"
+                data-name="Sourdough Loaf"
+                data-price="22000"
+              >
+                Add to bag +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="coffee-card" data-category="decaf">
+          <img
+            src="../Image/ROSQUILLAS FRITAS DE LA ABUELA_png.png"
+            alt="Rosquillas"
+          />
+          <div class="coffee-info">
+            <p class="coffee-type">FRESH BAKERY</p>
+            <h2>Cinnamon Sugar</h2>
+            <p class="description">
+              A sweet, comforting treat with a warm cinnamon touch.
+            </p>
+            <p><b>Tasting notes</b> Cinnamon · Sugar · Butter</p>
+            <p><b>Best served</b> Warm / Freshly baked</p>
+            <div class="coffee-bottom">
+              <b>$ 10 </b>
+              <button class="add-btn" data-name="Rosquillas" data-price="24000">
+                Add to bag +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="coffee-card" data-category="blend">
+          <img
+            src="../Image/Indulge in Rich Morning Vibes with Phulman Smachen Specialty Coffee_png.png"
+            alt="Morning Speciality"
+          />
+          <div class="coffee-info">
+            <p class="coffee-type">SPECIALTY BLEND</p>
+            <h2>Morning Speciality</h2>
+            <p class="description">
+              A delightful morning treat to start your day right.
+            </p>
+            <p><b>Tasting notes</b> Citrus · Caramel · Almond</p>
+            <p><b>Best brewed</b> Filter / Pour-over</p>
+            <div class="coffee-bottom">
+              <b>$ 32 </b>
+              <button
+                class="add-btn"
+                data-name="Morning Speciality"
+                data-price="33000"
+              >
+                Add to bag +
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="coffee-card" data-category="blend">
+          <img
+            src="../Image/Brewnest Coffee Sachet Bag Mockup_png.png"
+            alt="Coffee Sachet"
+          />
+          <div class="coffee-info">
+            <p class="coffee-type">SACHET BLEND</p>
+            <h2>Sachet Bag Pack</h2>
+            <p class="description">
+              Conveniently packed coffee for a smooth taste anytime.
+            </p>
+            <p><b>Tasting notes</b> Chocolate · Sweet · Smooth</p>
+            <p><b>Best brewed</b> Filter / French press</p>
+            <div class="coffee-bottom">
+              <b>$ 32 </b>
+              <button
+                class="add-btn"
+                data-name="Sachet Bag Pack"
+                data-price="27000"
+              >
+                Add to bag +
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p id="noResult" class="no-result">No products found.</p>
     </section>
 
-
-    <!-- Footer -->
     <footer class="footer">
-
-        <div class="footer-container">
-
-            <div class="footer-brand">
-                <div class="brand">
-                    <span class="brand-logo">☕</span>
-                    <span>
-                        Bean Boutique
-                        <small>COFFEE · COMMUNITY · CRAFT</small>
-                    </span>
-                </div>
-
-                <p>Thoughtful coffee for everyday rituals.</p>
-            </div>
-
-            <div class="footer-links">
-                <h4>Quick Links</h4>
-                <a href="index.html">Home</a>
-                <a href="coffee.html">Coffee</a>
-                <a href="equipment.html">Equipment</a>
-                <a href="events.html">Events</a>
-                <a href="offers.html">Offers</a>
-            </div>
-
-            <div class="footer-links">
-                <h4>Support</h4>
-                <a href="contact.html">Contact Us</a>
-                <a href="faqs.html">FAQs</a>
-                <a href="shipping.html">Shipping & Returns</a>
-                <a href="privacy.html">Privacy Policy</a>
-                <a href="terms.html">Terms & Conditions</a>
-            </div>
-
-            <div class="footer-social">
-                <h4>Follow Us</h4>
-
-                <div class="social-icons">
-                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
-                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
-                    <a href="#"><i class="fa-brands fa-pinterest"></i></a>
-                </div>
-            </div>
-
-            <div class="footer-newsletter">
-                <h4>Join Our Coffee Community</h4>
-
-                <form class="newsletter-form">
-                    <input type="email"
-                        placeholder="Your email address"
-                        required>
-
-                    <button type="submit">
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-                </form>
-            </div>
-
+      <div class="footer-container">
+        <div class="footer-brand">
+          <div class="brand">
+            <span class="brand-logo">☕</span>
+            <span>
+              Bean Boutique
+              <small>COFFEE · COMMUNITY · CRAFT</small>
+            </span>
+          </div>
+          <p>Thoughtful coffee for everyday rituals.</p>
         </div>
-
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <a href="home.html">Home</a>
+          <a href="coffee.html">Coffee</a>
+          <a href="equipment.html">Equipment</a>
+          <a href="event.html">Events</a>
+          <a href="Offer.html">Offers</a>
+        </div>
+        <div class="footer-links">
+          <h4>Support</h4>
+          <a href="contactus.html">Contact Us</a>
+          <a href="Offer.html">Special Offers</a>
+          <a href="event.html">Workshops</a>
+          <a href="coffee.html">Our Beans</a>
+          <a href="equipment.html">Equipment</a>
+        </div>
+        <div class="footer-social">
+          <h4>Follow Us</h4>
+          <div class="social-icons">
+            <a href="#" aria-label="Instagram"
+              ><i class="fa-brands fa-instagram"></i
+            ></a>
+            <a href="#" aria-label="Facebook"
+              ><i class="fa-brands fa-facebook"></i
+            ></a>
+            <a href="#" aria-label="YouTube"
+              ><i class="fa-brands fa-youtube"></i
+            ></a>
+            <a href="#" aria-label="Pinterest"
+              ><i class="fa-brands fa-pinterest"></i
+            ></a>
+          </div>
+        </div>
+        <div class="footer-newsletter">
+          <h4>Join Our Coffee Community</h4>
+          <form class="newsletter-form" id="newsletterForm">
+            <input
+              type="email"
+              name="email"
+              placeholder="Your email address"
+              required
+            />
+            <button type="submit" aria-label="Subscribe">
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </form>
+        </div>
+      </div>
     </footer>
 
-
-    <!-- JavaScript -->
-    <script src="./script.js"></script>
-
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>

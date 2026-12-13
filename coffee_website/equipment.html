@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Equipment</title>
+    <title>Equipment - Bean Boutique</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -35,14 +35,251 @@
             </div>
         </div>
     </header>
-    <body>
-        
 
+    <section class="page-banner">
+            <h1>Brew like a <em>barista</em></h1>
+            <p>From espresso machines to French presses — curated equipment,
+                detailed descriptions and usage tips to help you craft the perfect cup.</p>
+    </section>
 
+    <section class="equipment-products">
 
+        <div class="coffee-filter">
+            <div class="category-buttons">
+                <button class="filter-btn active" data-category="all">Shop All</button>
+                <button class="filter-btn" data-category="machine">Espresso Machines</button>
+                <button class="filter-btn" data-category="manual">Manual Brewers</button>
+                <button class="filter-btn" data-category="grinder">Grinders</button>
+                <button class="filter-btn" data-category="accessory">Accessories</button>
+            </div>
+            <input type="text" id="searchCoffee" placeholder="Search equipment, brewing method...">
+        </div>
 
-        
-    </body>
+        <p class="search-hint">Try searching: espresso, pour-over, grinder, milk...</p>
+
+        <div class="coffee-grid">
+
+            <div class="coffee-card" data-category="machine">
+                <img src="../Image/AIRMSENEspressoMachines.png" alt="Espresso machine">
+                <div class="coffee-info">
+                    <p class="coffee-type">ESPRESSO MACHINE</p>
+                    <h2>Barista Pro Espresso</h2>
+                    <p class="description">
+                        A dual-boiler espresso machine with PID temperature control
+                        and a built-in pressure gauge for repeatable shots.
+                    </p>
+                    <p><b>Usage tip</b> Pre-heat the portafilter and brew into a warmed cup.</p>
+                    <p><b>Best for</b> Espresso · Americano</p>
+                    <div class="coffee-bottom">
+                        <b>$ 145</b>
+                        <button class="add-btn" data-name="Barista Pro Espresso" data-price="480000">Add to bag +</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="coffee-card" data-category="machine">
+                <img src="../Image/levermachine.png" alt="Manual lever machine">
+                <div class="coffee-info">
+                    <p class="coffee-type">LEVER MACHINE</p>
+                    <h2>Lever Pro 58</h2>
+                    <p class="description">
+                        A spring-loaded lever espresso machine for hands-on
+                        control over pre-infusion and extraction pressure.
+                    </p>
+                    <p><b>Usage tip</b> Pull slowly for the first 5 seconds to pre-infuse the puck.</p>
+                    <p><b>Best for</b> Espresso · Flat white</p>
+                    <div class="coffee-bottom">
+                        <b>$ 132 </b>
+                        <button class="add-btn" data-name="Lever Pro 58" data-price="560000">Add to bag +</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="coffee-card" data-category="manual">
+                <img src="../Image/Classic FrenchPressmachine.png" alt="French press">
+                <div class="coffee-info">
+                    <p class="coffee-type">FRENCH PRESS</p>
+                    <h2>Classic French Press</h2>
+                    <p class="description">
+                        A 1-litre borosilicate French press with a stainless steel
+                        mesh filter for a full-bodied immersion brew.
+                    </p>
+                    <p><b>Usage tip</b> Steep 4 minutes at 92°C, then press gently.</p>
+                    <p><b>Best for</b> Full immersion · Dark roasts</p>
+                    <div class="coffee-bottom">
+                        <b>$ 130 </b>
+                        <button class="add-btn" data-name="Classic French Press" data-price="45000">Add to bag +</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="coffee-card" data-category="manual">
+                <img src="../Image/POUR-OVERKIT.png" alt="Pour over kit">
+                <div class="coffee-info">
+                    <p class="coffee-type">POUR-OVER KIT</p>
+                    <h2>V60 Pour-Over Set</h2>
+                    <p class="description">
+                        A ceramic V60 dripper with a gooseneck kettle and 50 paper
+                        filters for clean, bright and aromatic cups.
+                    </p>
+                    <p><b>Usage tip</b> Bloom the coffee for 30 seconds before the first pour.</p>
+                    <p><b>Best for</b> Single origin · Light roasts</p>
+                    <div class="coffee-bottom">
+                        <b>$ 150</b>
+                        <button class="add-btn" data-name="V60 Pour-Over Set" data-price="78000">Add to bag +</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="coffee-card" data-category="manual">
+                <img src="../Image/aeropressmachine.png" alt="AeroPress">
+                <div class="coffee-info">
+                    <p class="coffee-type">AEROPRESS</p>
+                    <h2>AeroPress Brewer</h2>
+                    <p class="description">
+                        Lightweight, durable and versatile — brew espresso-style
+                        or clean filter coffee in under a minute.
+                    </p>
+                    <p><b>Usage tip</b> Invert for a longer steep, standard for a faster cup.</p>
+                    <p><b>Best for</b> Travel · Office · Espresso-style</p>
+                    <div class="coffee-bottom">
+                        <b>$ 128</b>
+                        <button class="add-btn" data-name="AeroPress Brewer" data-price="52000">Add to bag +</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="coffee-card" data-category="manual">
+                <img src="../Image/MOKAPOT.png" alt="Moka pot">
+                <div class="coffee-info">
+                    <p class="coffee-type">MOKA POT</p>
+                    <h2>Stovetop Moka Pot</h2>
+                    <p class="description">
+                        A traditional aluminium moka pot that brews rich,
+                        espresso-style coffee on any stovetop.
+                    </p>
+                    <p><b>Usage tip</b> Remove from heat as soon as you hear a gurgle.</p>
+                    <p><b>Best for</b> Stovetop · Strong coffee</p>
+                    <div class="coffee-bottom">
+                        <b>$ 120</b>
+                        <button class="add-btn" data-name="Stovetop Moka Pot" data-price="38000">Add to bag +</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="coffee-card" data-category="grinder">
+                <img src="../Image/CoffeeGrinder.png" alt="Burr grinder">
+                <div class="coffee-info">
+                    <p class="coffee-type">BURR GRINDER</p>
+                    <h2>Conical Burr Grinder</h2>
+                    <p class="description">
+                        A 40-step adjustable burr grinder for consistent particle
+                        size from espresso-fine to French-press coarse.
+                    </p>
+                    <p><b>Usage tip</b> Grind fresh before each brew for the best aroma.</p>
+                    <p><b>Best for</b> All brew methods</p>
+                    <div class="coffee-bottom">
+                        <b>$ 125</b>
+                        <button class="add-btn" data-name="Conical Burr Grinder" data-price="165000">Add to bag +</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="coffee-card" data-category="grinder">
+                <img src="../Image/HANDGRINDER.png" alt="Hand grinder">
+                <div class="coffee-info">
+                    <p class="coffee-type">HAND GRINDER</p>
+                    <h2>Portable Hand Grinder</h2>
+                    <p class="description">
+                        A compact ceramic-burr hand grinder ideal for travel and
+                        pour-over, with a stable stainless steel body.
+                    </p>
+                    <p><b>Usage tip</b> Adjust the dial coarser for pour-over, finer for espresso.</p>
+                    <p><b>Best for</b> Pour-over · Travel</p>
+                    <div class="coffee-bottom">
+                        <b>$ 90</b>
+                        <button class="add-btn" data-name="Portable Hand Grinder" data-price="65000">Add to bag +</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="coffee-card" data-category="accessory">
+                <img src="../Image/MILKFROTHER.png" alt="Milk frother">
+                <div class="coffee-info">
+                    <p class="coffee-type">MILK FROTHER</p>
+                    <h2>Electric Milk Frother</h2>
+                    <p class="description">
+                        Heats and froths milk to a smooth microfoam for lattes and
+                        cappuccinos in under 90 seconds.
+                    </p>
+                    <p><b>Usage tip</b> Use cold milk for cold foam, warm for hot foam.</p>
+                    <p><b>Best for</b> Latte · Cappuccino</p>
+                    <div class="coffee-bottom">
+                        <b>$ 98</b>
+                        <button class="add-btn" data-name="Electric Milk Frother" data-price="42000">Add to bag +</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="coffee-card" data-category="accessory">
+                <img src="../Image/COFFEESCALE.png" alt="Coffee scale">
+                <div class="coffee-info">
+                    <p class="coffee-type">COFFEE SCALE</p>
+                    <h2>Brewing Scale</h2>
+                    <p class="description">
+                        A precise 0.1 g scale with built-in timer for dialling in
+                        recipes and repeating great cups.
+                    </p>
+                    <p><b>Usage tip</b> Tare before each pour for an accurate ratio.</p>
+                    <p><b>Best for</b> Pour-over · Espresso</p>
+                    <div class="coffee-bottom">
+                        <b>$ 120</b>
+                        <button class="add-btn" data-name="Brewing Scale" data-price="32000">Add to bag +</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="coffee-card" data-category="accessory">
+                <img src="../Image/GOOSENECKKETTLE.png" alt="Gooseneck kettle">
+                <div class="coffee-info">
+                    <p class="coffee-type">GOOSENECK KETTLE</p>
+                    <h2>Variable Temp Kettle</h2>
+                    <p class="description">
+                        A 0.9 L electric kettle with adjustable temperature and a
+                        precision spout for controlled pouring.
+                    </p>
+                    <p><b>Usage tip</b> Set 90–94°C for pour-over, 93°C for Aeropress.</p>
+                    <p><b>Best for</b> Pour-over · Manual brew</p>
+                    <div class="coffee-bottom">
+                        <b>$ 110</b>
+                        <button class="add-btn" data-name="Variable Temp Kettle" data-price="95000">Add to bag +</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="coffee-card" data-category="accessory">
+                <img src="../Image/ESPRESSOTAMPER.png" alt="Tamper">
+                <div class="coffee-info">
+                    <p class="coffee-type">ESPRESSO TAMPER</p>
+                    <h2>Stainless Tamper</h2>
+                    <p class="description">
+                        A 58 mm calibrated tamper that applies a consistent 30 lb
+                        tamp for an even espresso puck.
+                    </p>
+                    <p><b>Usage tip</b> Keep the tamper level to avoid channeling.</p>
+                    <p><b>Best for</b> Espresso</p>
+                    <div class="coffee-bottom">
+                        <b>$ 80</b>
+                        <button class="add-btn" data-name="Stainless Tamper" data-price="28000">Add to bag +</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <p id="noResult" class="no-result">No products found.</p>
+    </section>        
+  
     <footer class="footer">
         <div class="footer-container">
             <div class="footer-brand">
@@ -93,5 +330,6 @@
             </div>
         </div>
     </footer>
+    <script src="./script.js"></script>
 </body>
 </html>
