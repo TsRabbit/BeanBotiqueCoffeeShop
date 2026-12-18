@@ -178,31 +178,200 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
     // =========================
-    // ADD TO BAG
+    // SHARED SHOPPING CART (localStorage + slide-out drawer)
     // =========================
+    const CART_STORAGE_KEY = "beanBoutiqueCartUSD";
+    let cartItems = [];
 
-    let addButtons = document.querySelectorAll(".add-btn");
-    let cartCount = 0;
+    try {
+        cartItems = JSON.parse(localStorage.getItem(CART_STORAGE_KEY)) || [];
+        if (!Array.isArray(cartItems)) cartItems = [];
+    } catch (error) {
+        cartItems = [];
+    }
 
-    addButtons.forEach(function(button) {
+    function saveCart() {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
+        updateCartCount();
+    }
 
-        button.addEventListener("click", function() {
+    function getCartCount() {
+        return cartItems.reduce((total, item) => total + item.quantity, 0);
+    }
 
-            cartCount++;
+    function formatCartPrice(value) {
+        return new Intl.NumberFormat("en-US", {
+            style: "currency",
+            currency: "USD",
+            maximumFractionDigits: 2,
+            minimumFractionDigits: 0
+        }).format(Number(value || 0));
+    }
 
-            this.innerText = "Added ✓";
+    function updateCartCount() {
+        document.querySelectorAll(".cart-count").forEach(function (count) {
+            count.textContent = getCartCount();
+        });
+    }
 
-            let cart = document.querySelector(".cart-count");
+    // Create the drawer once on every page that loads script.js.
+    if (!document.getElementById("cart-overlay")) {
+        document.body.insertAdjacentHTML("beforeend", `
+            <div class="cart-overlay" id="cart-overlay"></div>
+            <aside class="cart-drawer" id="cart-drawer" aria-hidden="true" aria-label="Shopping cart">
+                <div class="cart-drawer-header">
+                    <div><p class="cart-kicker">BEAN BOUTIQUE</p><h2>Your Shopping Bag</h2></div>
+                    <button type="button" class="cart-close" id="cart-close" aria-label="Close cart">&times;</button>
+                </div>
+                <div class="cart-items" id="cart-items"></div>
+                <div class="cart-empty" id="cart-empty">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <h3>Your bag is empty</h3>
+                    <p>Add your favourite coffee and equipment to get started.</p>
+                </div>
+                <div class="cart-drawer-footer">
+                    <div class="cart-subtotal"><span>Subtotal</span><strong id="cart-subtotal">$0</strong></div>
+                    <p class="cart-note">Delivery fees and other charges are calculated at checkout.</p>
+                    <button type="button" class="cart-continue" id="cart-continue">Continue Shopping</button>
+                </div>
+            </aside>
+        `);
+    }
 
-            if (cart) {
-                cart.innerText = cartCount;
+    const cartDrawer = document.getElementById("cart-drawer");
+    const cartOverlay = document.getElementById("cart-overlay");
+
+    function renderCart() {
+        const itemsContainer = document.getElementById("cart-items");
+        const emptyMessage = document.getElementById("cart-empty");
+        const subtotalElement = document.getElementById("cart-subtotal");
+        if (!itemsContainer || !emptyMessage || !subtotalElement) return;
+
+        updateCartCount();
+        emptyMessage.style.display = cartItems.length ? "none" : "flex";
+        itemsContainer.innerHTML = "";
+
+        cartItems.forEach(function (item) {
+            const row = document.createElement("div");
+            row.className = "cart-item";
+
+            const image = item.image ? `<img src="${item.image}" alt="">` : `<div class="cart-item-placeholder"><i class="fa-solid fa-mug-hot"></i></div>`;
+            row.innerHTML = `
+                ${image}
+                <div class="cart-item-details">
+                    <h3></h3>
+                    <p class="cart-item-price"></p>
+                    <div class="cart-item-controls">
+                        <button type="button" data-cart-action="decrease" data-id="${item.id}" aria-label="Decrease quantity">−</button>
+                        <span>${item.quantity}</span>
+                        <button type="button" data-cart-action="increase" data-id="${item.id}" aria-label="Increase quantity">+</button>
+                        <button type="button" class="cart-remove" data-cart-action="remove" data-id="${item.id}">Remove</button>
+                    </div>
+                </div>
+                <strong class="cart-item-total">${formatCartPrice(item.price * item.quantity)}</strong>
+            `;
+            row.querySelector("h3").textContent = item.name;
+            row.querySelector(".cart-item-price").textContent = formatCartPrice(item.price);
+            itemsContainer.appendChild(row);
+        });
+
+        const subtotal = cartItems.reduce((total, item) => total + item.price * item.quantity, 0);
+        subtotalElement.textContent = formatCartPrice(subtotal);
+    }
+
+    function openCart() {
+        renderCart();
+        cartDrawer.classList.add("is-open");
+        cartOverlay.classList.add("is-visible");
+        cartDrawer.setAttribute("aria-hidden", "false");
+        document.body.classList.add("cart-is-open");
+    }
+
+    function closeCart() {
+        cartDrawer.classList.remove("is-open");
+        cartOverlay.classList.remove("is-visible");
+        cartDrawer.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("cart-is-open");
+    }
+
+    document.querySelectorAll(".cart-icon").forEach(function (icon) {
+        icon.setAttribute("role", "button");
+        icon.setAttribute("tabindex", "0");
+        icon.setAttribute("aria-label", "Open shopping cart");
+        icon.addEventListener("click", function (event) {
+            event.preventDefault();
+            openCart();
+        });
+        icon.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openCart();
+            }
+        });
+    });
+
+    document.getElementById("cart-close").addEventListener("click", closeCart);
+    document.getElementById("cart-continue").addEventListener("click", closeCart);
+    cartOverlay.addEventListener("click", closeCart);
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") closeCart();
+    });
+
+    document.getElementById("cart-items").addEventListener("click", function (event) {
+        const actionButton = event.target.closest("[data-cart-action]");
+        if (!actionButton) return;
+        const id = actionButton.dataset.id;
+        const item = cartItems.find(product => product.id === id);
+        if (!item) return;
+
+        if (actionButton.dataset.cartAction === "increase") item.quantity++;
+        if (actionButton.dataset.cartAction === "decrease") item.quantity--;
+        if (actionButton.dataset.cartAction === "remove" || item.quantity <= 0) {
+            cartItems = cartItems.filter(product => product.id !== id);
+        }
+        saveCart();
+        renderCart();
+    });
+
+    // Add products to the shared cart from Coffee, Equipment and Offer pages.
+    document.querySelectorAll(".add-btn").forEach(function (button) {
+        button.addEventListener("click", function () {
+            const card = this.closest(".coffee-card, .offer-card, .product-card, article, .equipment-card") || this.parentElement.parentElement;
+            const name = this.dataset.name || card?.querySelector("h2, h3")?.textContent.trim() || "Product";
+
+            // Use the price shown on the product card (USD), not the old MMK data-price value.
+            const visiblePrice = card?.querySelector(".coffee-bottom > b, .offer-price b");
+            const displayedPrice = visiblePrice
+                ? Number(visiblePrice.textContent.replace(/[^0-9.]/g, ""))
+                : NaN;
+            const price = Number.isFinite(displayedPrice)
+                ? displayedPrice
+                : Number(this.dataset.price || 0);
+
+            const productImage = card ? card.querySelector("img") : null;
+            const image = productImage ? productImage.getAttribute("src") : "";
+            const existingItem = cartItems.find(item => item.name === name);
+
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cartItems.push({
+                    id: name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + Date.now(),
+                    name: name,
+                    price: price,
+                    image: image,
+                    quantity: 1
+                });
             }
 
-            // SweetAlert2 confirmation for coffee, equipment and offer products.
+            saveCart();
+            this.innerText = "Added ✓";
+            renderCart();
+
             if (window.Swal) {
                 Swal.fire({
                     title: "Added to your bag!",
-                    text: (this.dataset.name || "Product") + " has been added successfully.",
+                    text: name + " has been added successfully.",
                     icon: "success",
                     confirmButtonText: "Continue Shopping",
                     confirmButtonColor: "#674832",
@@ -212,11 +381,11 @@ document.addEventListener("DOMContentLoaded", function() {
                     timerProgressBar: true
                 });
             }
-
         });
-
     });
 
+    // Initial count is restored from localStorage on every page.
+    updateCartCount();
 
     // =========================
     // EVENT REGISTRATION
