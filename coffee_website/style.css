@@ -3279,8 +3279,14 @@ textarea {
         white-space: nowrap;
     }
 
-    .header .brand-logo { font-size: 25px; }
-    .header .brand small { font-size: 7px; letter-spacing: .4px; margin-top: 5px; }
+    .header .brand-logo { 
+        font-size: 25px; 
+    }
+    .header .brand small { 
+        font-size: 7px; 
+        letter-spacing: .4px; 
+        margin-top: 5px; 
+    }
 
     .header .icons {
         display: flex;
@@ -3333,7 +3339,9 @@ textarea {
         white-space: normal;
     }
 
-    .header .nav-text li:last-child { border-bottom: 0; }
+    .header .nav-text li:last-child { 
+        border-bottom: 0; 
+    }
 
     .header .nav-text li a {
         display: block;
@@ -3350,38 +3358,97 @@ textarea {
         height: auto;
         padding: 38px 6%;
     }
-    .hero-content h1 { font-size: clamp(30px, 8vw, 40px); line-height: 1.15; }
-    .hero-content h3 { font-size: 13px; line-height: 1.6; }
-    .hero-content p { font-size: 12px; letter-spacing: 1.5px; }
-    .upcoming-events { padding: 24px 4%; }
-    .section-heading { display: block; margin-bottom: 12px; }
-    .section-heading h2 { font-size: clamp(25px, 7vw, 32px); }
-    .section-heading span { display: block; font-size: 12px; line-height: 1.5; margin-top: 6px; }
-    .eventSwiper { width: 100%; }
+    .hero-content h1 { 
+        font-size: clamp(30px, 8vw, 40px); 
+        line-height: 1.15; 
+    }
+    .hero-content h3 { 
+        font-size: 13px; 
+        line-height: 1.6; 
+    }
+    .hero-content p { 
+        font-size: 12px; 
+        letter-spacing: 1.5px; 
+    }
+    .upcoming-events { 
+        padding: 24px 4%; 
+    }
+    .section-heading { 
+        display: block; 
+        margin-bottom: 12px; 
+    }
+    .section-heading h2 { 
+        font-size: clamp(25px, 7vw, 32px); 
+    }
+    .section-heading span { 
+        display: block; 
+        font-size: 12px; 
+        line-height: 1.5; 
+        margin-top: 6px; 
+    }
+    .eventSwiper { 
+        width: 100%; 
+    }
     .eventSwiper::part(button-prev),
-    .eventSwiper::part(button-next) { display: none; }
-    .event-image { height: clamp(165px, 52vw, 220px); }
-    .event-info { padding: 16px; }
-    .event-info h3 { font-size: 20px; line-height: 1.3; }
-    .event-info p { font-size: 13px; }
+    .eventSwiper::part(button-next) {
+        display: none; 
+    }
+    .event-image { 
+        height: clamp(165px, 52vw, 220px); 
+    }
+    .event-info { 
+        padding: 16px; 
+    }
+    .event-info h3 { 
+        font-size: 20px; 
+        line-height: 1.3; 
+    }
+    .event-info p { 
+        font-size: 13px; 
+    }
     .registration {
         display: flex;
         flex-direction: column;
         margin: 0 4% 24px;
         border-radius: 14px;
     }
-    .registration-intro { padding: 25px 20px; }
-    .registration-intro h2 { font-size: 27px; }
-    .registration > .registration-form { padding: 20px 16px; }
-    .name-row { grid-template-columns: 1fr; gap: 12px; }
-    .event-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 8px; }
-    .event-options label { font-size: 11px; }
-    .submit-btn { width: 100%; align-self: stretch; }
+    .registration-intro { 
+        padding: 25px 20px; 
+    }
+    .registration-intro h2 { 
+        font-size: 27px; 
+    }
+    .registration > .registration-form { 
+        padding: 20px 16px; 
+    }
+    .name-row { 
+        grid-template-columns: 1fr; 
+        gap: 12px; 
+    }
+    .event-options { 
+        grid-template-columns: repeat(2, minmax(0, 1fr)); 
+        gap: 12px 8px; 
+    }
+    .event-options label { 
+        font-size: 11px; 
+    }
+    .submit-btn { 
+        width: 100%; 
+        align-self: stretch; 
+    }
 
     /* Contact page */
-    .page-banner-contact { padding: 42px 6% !important; min-height: 0; }
-    .page-banner-contact h1 { font-size: clamp(32px, 9vw, 42px) !important; }
-    .page-banner-contact p { font-size: 13px !important; line-height: 1.7; }
+    .page-banner-contact { 
+        padding: 42px 6% !important; 
+        min-height: 0; 
+    }
+    .page-banner-contact h1 { 
+        font-size: clamp(32px, 9vw, 42px) !important; 
+    }
+    .page-banner-contact p { 
+        font-size: 13px !important; 
+        line-height: 1.7; 
+    }
     .contact-info-cards {
         grid-template-columns: 1fr;
         gap: 14px;
@@ -3403,16 +3470,44 @@ textarea {
         font-size: clamp(25px, 7vw, 32px);
         line-height: 1.3;
     }
-    .contact-content p { font-size: 13px; line-height: 1.7; }
-    .contact-image { width: 100%; min-height: 0; }
-    .contact-image img { width: 100%; height: auto; max-height: 280px; object-fit: cover; display: block; }
-    .contact-form { width: 100%; max-width: 100%; }
-    .form-row { grid-template-columns: 1fr; gap: 12px; }
+    .contact-content p { 
+        font-size: 13px; 
+        line-height: 1.7; 
+    }
+    .contact-image { 
+        width: 100%; 
+        min-height: 0; 
+    }
+    .contact-image img { 
+        width: 100%; 
+        height: auto; 
+        max-height: 280px; 
+        object-fit: cover; 
+        display: block; 
+    }
+    .contact-form { 
+        width: 100%; 
+        max-width: 100%; 
+    }
+    .form-row { 
+        grid-template-columns: 1fr; 
+        gap: 12px; 
+    }
     .contact-form .form-field input,
     .contact-form .form-field select,
-    .contact-form .form-field textarea { width: 100%; min-width: 0; }
-    .contact-map, .contact-map iframe { min-height: 280px; }
-    .security-note { flex-direction: column; gap: 8px; padding: 18px; }
+    .contact-form 
+    .form-field textarea { 
+        width: 100%; 
+        min-width: 0; 
+    }
+    .contact-map, 
+    .contact-map iframe { 
+        min-height: 280px; 
+    }
+    .security-note { 
+        flex-direction: column; 
+        gap: 8px; padding: 18px; 
+    }
 
     /* Shared footer: prevent narrow columns from overflowing */
     .footer-container {
@@ -3421,18 +3516,37 @@ textarea {
         gap: 22px 14px;
         padding: 30px 5%;
     }
-    .footer-container > div { min-width: 0; }
-    .footer-newsletter { grid-column: 1 / -1; }
+    .footer-container > div { 
+        min-width: 0; 
+    }
+    .footer-newsletter { 
+        grid-column: 1 / -1; 
+    }
 }
 
 @media screen and (max-width: 380px) {
-    .header .brand { font-size: 15px; }
-    .header .brand small { font-size: 6px; }
-    .header .icons { gap: 9px; }
-    .menu-toggle { width: 38px; height: 38px; }
-    .event-options { grid-template-columns: 1fr; }
-    .footer-container { grid-template-columns: 1fr; }
-    .footer-newsletter { grid-column: auto; }
+    .header .brand { 
+        font-size: 15px; 
+    }
+    .header .brand small { 
+        font-size: 6px; 
+    }
+    .header .icons { 
+        gap: 9px; 
+    }
+    .menu-toggle { 
+        width: 38px; 
+        height: 38px; 
+    }
+    .event-options { 
+        grid-template-columns: 1fr; 
+    }
+    .footer-container { 
+        grid-template-columns: 1fr; 
+    }
+    .footer-newsletter { 
+        grid-column: auto; 
+    }
 }
 
 /* ============================================================
@@ -3663,9 +3777,15 @@ textarea {
         padding-right: 5% !important;
     }
 
-    .page-banner-contact h1 { font-size: 32px !important; }
-    .page-banner-offer h1 { font-size: 29px !important; }
-    .offer-feature-info { padding: 16px; }
+    .page-banner-contact h1 { 
+        font-size: 32px !important; 
+    }
+    .page-banner-offer h1 { 
+        font-size: 29px !important; 
+    }
+    .offer-feature-info { 
+        padding: 16px; 
+    }
 }
 
 
@@ -3674,16 +3794,29 @@ textarea {
 ========================= */
 .cart-icon { cursor: pointer; }
 .cart-overlay {
-    position: fixed; inset: 0; background: rgba(35, 23, 16, .48);
-    z-index: 9998; opacity: 0; visibility: hidden; transition: .3s ease;
+    position: fixed; 
+    inset: 0; 
+    background: rgba(35, 23, 16, .48);
+    z-index: 9998; 
+    opacity: 0; 
+    visibility: hidden; 
+    transition: 0.3s ease;
 }
 .cart-overlay.is-visible { opacity: 1; visibility: visible; }
 .cart-drawer {
-    position: fixed; top: 0; right: 0; width: min(440px, 100%); height: 100dvh;
-    background: #fbf8f2; color: #43291d; z-index: 9999;
-    display: flex; flex-direction: column; padding: 26px 24px 22px;
+    position: fixed; top: 0; 
+    right: 0; 
+    width: min(440px, 100%); 
+    height: 100dvh;
+    background: #fbf8f2; 
+    color: #43291d; 
+    z-index: 9999;
+    display: flex; 
+    flex-direction: column; 
+    padding: 26px 24px 22px;
     box-shadow: -12px 0 35px rgba(0,0,0,.16);
-    transform: translateX(105%); transition: transform .35s ease;
+    transform: translateX(105%); 
+    transition: transform .35s ease;
 }
 .cart-drawer.is-open { 
     transform: translateX(0); 
