@@ -30,13 +30,22 @@
             </span>
         </div>
 
-        <div class="nav-text">
+        <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-navigation">
+
+
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+
+
+        </button>
+
+
+        <div class="nav-text" id="main-navigation">
             <ul>
                 <li><a href="./home.html">Home</a></li>
                 <li><a href="./coffee.html">Coffee</a></li>
                 <li><a href="./equipment.html">Equipment</a></li>
-                <li class="nav-line"><a href="./event.html">Event</a></li>
-                <li><a href="./Offer.html">Offer</a></li>
+                <li class="nav-line"><a href="./event.html">Event & Workshop</a></li>
+                <li><a href="./Offer.html">Special offers & Subscriptions</a></li>
                 <li><a href="./contactus.html">Contact Us</a></li>
             </ul>
         </div>
@@ -711,7 +720,7 @@
 
                 <div class="brand">
 
-                    <span class="brand-logo">☕</span>
+                    <span class="brand-logo">❋</span>
 
                     <span>
                         Bean Boutique
@@ -736,8 +745,8 @@
                 <a href="./home.html">Home</a>
                 <a href="./coffee.html">Coffee</a>
                 <a href="./equipment.html">Equipment</a>
-                <a href="./event.html">Events</a>
-                <a href="./Offer.html">Offers</a>
+                <a href="./event.html">Event & Workshop</a>
+                <a href="./Offer.html">Special offers & Subscriptions</a>
 
             </div>
 
@@ -821,37 +830,8 @@
     <script src="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-element-bundle.min.js"></script>
 
     <!-- Existing Event JavaScript -->
-    <script src="./event.js"></script>
-
-
-    <!-- Event Form Validation -->
-
-    <script>
-
-        const eventForm = document.getElementById("eventForm");
-
-        eventForm.addEventListener("submit", function(event) {
-
-            event.preventDefault();
-
-            const selectedEvents = document.querySelectorAll(
-                'input[name="events"]:checked'
-            );
-
-            if (selectedEvents.length === 0) {
-
-                alert("Please select at least one event.");
-
-                return;
-            }
-
-            alert("Thank you! Your event registration has been received.");
-
-            eventForm.reset();
-
-        });
-
-    </script>
-
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="./script.js"></script>
+    
 </body>
 </html>

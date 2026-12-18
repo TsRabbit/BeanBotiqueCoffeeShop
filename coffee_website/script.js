@@ -2,6 +2,87 @@
 document.addEventListener("DOMContentLoaded", function() {
 
     // =========================
+    // MOBILE HAMBURGER NAVIGATION
+    // =========================
+    const menuToggle = document.querySelector(".menu-toggle");
+    const mainNavigation = document.querySelector(".nav-text");
+
+    if (menuToggle && mainNavigation) {
+        menuToggle.addEventListener("click", function () {
+            const isOpen = mainNavigation.classList.toggle("is-open");
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
+            menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+            const menuIcon = menuToggle.querySelector("i");
+            if (menuIcon) {
+                menuIcon.classList.toggle("fa-bars", !isOpen);
+                menuIcon.classList.toggle("fa-xmark", isOpen);
+            }
+        });
+
+        mainNavigation.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                mainNavigation.classList.remove("is-open");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "Open navigation menu");
+                const menuIcon = menuToggle.querySelector("i");
+                if (menuIcon) {
+                    menuIcon.classList.add("fa-bars");
+                    menuIcon.classList.remove("fa-xmark");
+                }
+            });
+        });
+
+        document.addEventListener("click", function (event) {
+            if (!event.target.closest(".header") && mainNavigation.classList.contains("is-open")) {
+                mainNavigation.classList.remove("is-open");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "Open navigation menu");
+                const menuIcon = menuToggle.querySelector("i");
+                if (menuIcon) {
+                    menuIcon.classList.add("fa-bars");
+                    menuIcon.classList.remove("fa-xmark");
+                }
+            }
+        });
+    }
+
+    // =========================
+    // FIRST-VISIT WELCOME POPUP
+    // Show once per browser tab session.
+    // =========================
+    if (window.Swal && !sessionStorage.getItem("beanBoutiqueWelcomeShown")) {
+        sessionStorage.setItem("beanBoutiqueWelcomeShown", "true");
+        setTimeout(function () {
+            Swal.fire({
+                title: "Welcome to Bean Boutique!",
+                text: "Discover carefully selected coffee, brewing equipment and special experiences.",
+                icon: "success",
+                confirmButtonText: "Explore Now",
+                confirmButtonColor: "#674832",
+                background: "#fbf8f2",
+                color: "#43291d"
+            });
+        }, 450);
+    }
+
+    // =========================
+    // COFFEE PAGE PLUGIN: AOS
+    // =========================
+    if (window.AOS) {
+        document.querySelectorAll(".coffee-card").forEach(function(card, index) {
+            card.setAttribute("data-aos", "fade-up");
+            card.setAttribute("data-aos-delay", String((index % 4) * 80));
+        });
+
+        AOS.init({
+            duration: 650,
+            once: true,
+            offset: 70
+        });
+    }
+
+
+    // =========================
     // HOME PAGE SLIDER
     // =========================
 
@@ -117,6 +198,21 @@ document.addEventListener("DOMContentLoaded", function() {
                 cart.innerText = cartCount;
             }
 
+            // SweetAlert2 confirmation for coffee, equipment and offer products.
+            if (window.Swal) {
+                Swal.fire({
+                    title: "Added to your bag!",
+                    text: (this.dataset.name || "Product") + " has been added successfully.",
+                    icon: "success",
+                    confirmButtonText: "Continue Shopping",
+                    confirmButtonColor: "#674832",
+                    background: "#fbf8f2",
+                    color: "#43291d",
+                    timer: 2200,
+                    timerProgressBar: true
+                });
+            }
+
         });
 
     });
@@ -143,15 +239,17 @@ document.addEventListener("DOMContentLoaded", function() {
 
             if (fullName === "" || email === "") {
 
-                alert("Please fill in your name and email address.");
-
+                if (window.Swal) {
+                    Swal.fire({ icon: "warning", title: "Missing information", text: "Please fill in your name and email address.", confirmButtonColor: "#674832" });
+                } else { alert("Please fill in your name and email address."); }
                 return;
             }
 
             if (selectedEvents.length === 0) {
 
-                alert("Please select at least one event.");
-
+                if (window.Swal) {
+                    Swal.fire({ icon: "warning", title: "Choose an event", text: "Please select at least one event.", confirmButtonColor: "#674832" });
+                } else { alert("Please select at least one event."); }
                 return;
             }
 
@@ -159,12 +257,16 @@ document.addEventListener("DOMContentLoaded", function() {
                 return item.value;
             });
 
-            alert(
-                "Thank you, " + fullName + "!\n\n" +
-                "Your registration is successful.\n\n" +
-                "Selected Events:\n" +
-                eventNames.join("\n")
-            );
+            if (window.Swal) {
+                Swal.fire({
+                    icon: "success",
+                    title: "Registration Successful!",
+                    text: "Thank you, " + fullName + ". Your selected events: " + eventNames.join(", "),
+                    confirmButtonColor: "#674832"
+                });
+            } else {
+                alert("Thank you, " + fullName + "!\nYour registration is successful.\nSelected Events:\n" + eventNames.join("\n"));
+            }
 
             eventForm.reset();
 
@@ -173,3 +275,4 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
 });
+

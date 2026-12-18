@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Coffee - Bean Boutique</title>
     <link rel="stylesheet" href="./style.css" />
+
+    <!-- Plugin 1: AOS (Animate On Scroll) -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+
+    <!-- Plugin 2: SweetAlert2 is loaded before script.js at the bottom -->
   </head>
 
   <body>
@@ -19,13 +24,22 @@
         </div>
       </div>
 
-      <nav class="nav-text">
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-navigation">
+
+
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+
+
+      </button>
+
+
+      <nav class="nav-text" id="main-navigation">
         <ul>
           <li><a href="home.html">Home</a></li>
           <li class="nav-line"><a href="coffee.html">Coffee</a></li>
           <li><a href="equipment.html">Equipment</a></li>
-          <li><a href="event.html">Event</a></li>
-          <li><a href="Offer.html">Offer</a></li>
+          <li><a href="event.html">Event & Workshop</a></li>
+          <li><a href="Offer.html">Special offers & Subscriptions</a></li>
           <li><a href="contactus.html">Contact Us</a></li>
         </ul>
       </nav>
@@ -466,7 +480,7 @@
       <div class="footer-container">
         <div class="footer-brand">
           <div class="brand">
-            <span class="brand-logo">☕</span>
+            <span class="brand-logo">❋</span>
             <span>
               Bean Boutique
               <small>COFFEE · COMMUNITY · CRAFT</small>
@@ -479,8 +493,8 @@
           <a href="home.html">Home</a>
           <a href="coffee.html">Coffee</a>
           <a href="equipment.html">Equipment</a>
-          <a href="event.html">Events</a>
-          <a href="Offer.html">Offers</a>
+          <a href="event.html">Event & Workshop</a>
+          <a href="Offer.html">Special offers & Subscriptions</a>
         </div>
         <div class="footer-links">
           <h4>Support</h4>
@@ -524,6 +538,15 @@
       </div>
     </footer>
 
-    <script src="script.js"></script>
-  </body>
+
+    <!-- Plugin 1: AOS animation library -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+    <!-- Plugin 2: SweetAlert2 notification library -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Website JavaScript -->
+    <script src="./script.js"></script>
+
+</body>
 </html>
