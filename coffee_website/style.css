@@ -829,7 +829,7 @@ body {
 }
 
 .page-banner-offer h1 {
-    margin-bottom: 8px;
+    margin-top: auto;
     margin-left: 30px;
     color: var(--gold);
     font-size: 50px;
@@ -2380,10 +2380,6 @@ textarea {
         grid-column: span 2;
     }
 
-    .page-banner-offer{
-    margin-top: 14px;
-    margin-left: 50px;
-    }
 }
 
 /* Phones and compact tablets */
