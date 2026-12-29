@@ -193,6 +193,7 @@ document.addEventListener("DOMContentLoaded", function() {
     function saveCart() {
         localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
         updateCartCount();
+        renderFullCartPage();
     }
 
     function getCartCount() {
@@ -232,6 +233,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 <div class="cart-drawer-footer">
                     <div class="cart-subtotal"><span>Subtotal</span><strong id="cart-subtotal">$0</strong></div>
                     <p class="cart-note">Delivery fees and other charges are calculated at checkout.</p>
+                    <a class="cart-view-full" href="cart.html">View Full Cart</a>
                     <button type="button" class="cart-continue" id="cart-continue">Continue Shopping</button>
                 </div>
             </aside>
@@ -279,8 +281,51 @@ document.addEventListener("DOMContentLoaded", function() {
         subtotalElement.textContent = formatCartPrice(subtotal);
     }
 
+    // Render the same localStorage cart on the dedicated Shopping Cart page.
+    function renderFullCartPage() {
+        const pageItems = document.getElementById("cart-page-items");
+        const pageEmpty = document.getElementById("cart-page-empty");
+        const pageSubtotal = document.getElementById("cart-page-subtotal");
+        const pageTotal = document.getElementById("cart-page-total");
+        if (!pageItems || !pageEmpty || !pageSubtotal || !pageTotal) return;
+
+        pageItems.innerHTML = "";
+        pageEmpty.style.display = cartItems.length ? "none" : "flex";
+
+        cartItems.forEach(function (item) {
+            const row = document.createElement("article");
+            row.className = "cart-page-item";
+            const image = item.image
+                ? `<img src="${item.image}" alt="">`
+                : `<div class="cart-page-placeholder"><i class="fa-solid fa-mug-hot"></i></div>`;
+            row.innerHTML = `
+                ${image}
+                <div class="cart-page-item-info">
+                    <h3></h3>
+                    <p class="cart-page-unit-price"></p>
+                    <div class="cart-item-controls">
+                        <button type="button" data-cart-action="decrease" data-id="${item.id}" aria-label="Decrease quantity">−</button>
+                        <span>${item.quantity}</span>
+                        <button type="button" data-cart-action="increase" data-id="${item.id}" aria-label="Increase quantity">+</button>
+                        <button type="button" class="cart-remove" data-cart-action="remove" data-id="${item.id}">Remove</button>
+                    </div>
+                </div>
+                <strong class="cart-page-line-total">${formatCartPrice(item.price * item.quantity)}</strong>
+            `;
+            row.querySelector("h3").textContent = item.name;
+            row.querySelector(".cart-page-unit-price").textContent = formatCartPrice(item.price) + " each";
+            pageItems.appendChild(row);
+        });
+
+        const subtotal = cartItems.reduce((total, item) => total + item.price * item.quantity, 0);
+        pageSubtotal.textContent = formatCartPrice(subtotal);
+        pageTotal.textContent = formatCartPrice(subtotal);
+        updateCartCount();
+    }
+
     function openCart() {
         renderCart();
+        renderFullCartPage();
         cartDrawer.classList.add("is-open");
         cartOverlay.classList.add("is-visible");
         cartDrawer.setAttribute("aria-hidden", "false");
@@ -332,6 +377,26 @@ document.addEventListener("DOMContentLoaded", function() {
         saveCart();
         renderCart();
     });
+
+    const fullCartItems = document.getElementById("cart-page-items");
+    if (fullCartItems) {
+        fullCartItems.addEventListener("click", function (event) {
+            const actionButton = event.target.closest("[data-cart-action]");
+            if (!actionButton) return;
+            const id = actionButton.dataset.id;
+            const item = cartItems.find(product => product.id === id);
+            if (!item) return;
+
+            if (actionButton.dataset.cartAction === "increase") item.quantity++;
+            if (actionButton.dataset.cartAction === "decrease") item.quantity--;
+            if (actionButton.dataset.cartAction === "remove" || item.quantity <= 0) {
+                cartItems = cartItems.filter(product => product.id !== id);
+            }
+            saveCart();
+            renderCart();
+            renderFullCartPage();
+        });
+    }
 
     // Add products to the shared cart from Coffee, Equipment and Offer pages.
     document.querySelectorAll(".add-btn").forEach(function (button) {
@@ -390,58 +455,68 @@ document.addEventListener("DOMContentLoaded", function() {
     // =========================
     // EVENT REGISTRATION
     // =========================
-
     const eventForm = document.getElementById("eventForm");
 
     if (eventForm) {
-
-        eventForm.addEventListener("submit", function(e) {
-
+        eventForm.addEventListener("submit", function (e) {
             e.preventDefault();
 
-            const fullName = document.getElementById("fullName").value.trim();
-            const email = document.getElementById("email").value.trim();
+            const firstName = document.getElementById("firstName")?.value.trim() || "";
+            const lastName = document.getElementById("lastName")?.value.trim() || "";
+            const email = document.getElementById("email")?.value.trim() || "";
+            const selectedEvents = Array.from(
+                document.querySelectorAll('#eventForm input[name="events"]:checked')
+            ).map(function (item) { return item.value; });
 
-            const selectedEvents = document.querySelectorAll(
-                'input[name="events"]:checked'
-            );
-
-            if (fullName === "" || email === "") {
-
+            if (!firstName || !lastName || !email) {
                 if (window.Swal) {
-                    Swal.fire({ icon: "warning", title: "Missing information", text: "Please fill in your name and email address.", confirmButtonColor: "#674832" });
-                } else { alert("Please fill in your name and email address."); }
+                    Swal.fire({ icon: "warning", title: "Missing information", text: "Please enter your first name, last name and email address.", confirmButtonColor: "#674832" });
+                } else { alert("Please enter your first name, last name and email address."); }
                 return;
             }
 
             if (selectedEvents.length === 0) {
-
                 if (window.Swal) {
                     Swal.fire({ icon: "warning", title: "Choose an event", text: "Please select at least one event.", confirmButtonColor: "#674832" });
                 } else { alert("Please select at least one event."); }
                 return;
             }
 
-            const eventNames = Array.from(selectedEvents).map(function(item) {
-                return item.value;
-            });
+            const subject = "Bean Boutique Event Registration";
+            const body = [
+                "Bean Boutique Event Registration",
+                "",
+                "First Name: " + firstName,
+                "Last Name: " + lastName,
+                "Email: " + email,
+                "",
+                "Selected Events:",
+                ...selectedEvents.map(function (name) { return "- " + name; })
+            ].join("\\n");
+
+            // Opens the visitor's default email application with the registration details.
+            // Add the shop's real email address after it has been confirmed.
+            const mailtoUrl = "mailto:?subject=" + encodeURIComponent(subject) +
+                "&body=" + encodeURIComponent(body);
 
             if (window.Swal) {
                 Swal.fire({
                     icon: "success",
-                    title: "Registration Successful!",
-                    text: "Thank you, " + fullName + ". Your selected events: " + eventNames.join(", "),
+                    title: "Registration email prepared",
+                    text: "Your email application will open with your registration details. Please add the Bean Boutique email address and send it.",
                     confirmButtonColor: "#674832"
+                }).then(function () {
+                    window.location.href = mailtoUrl;
                 });
             } else {
-                alert("Thank you, " + fullName + "!\nYour registration is successful.\nSelected Events:\n" + eventNames.join("\n"));
+                alert("Your email application will open with your registration details. Please add the Bean Boutique email address and send it.");
+                window.location.href = mailtoUrl;
             }
-
-            eventForm.reset();
-
         });
-
     }
+
+    // First render for the dedicated cart page.
+    renderFullCartPage();
 
 });
 
