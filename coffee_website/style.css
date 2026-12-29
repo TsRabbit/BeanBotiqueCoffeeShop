@@ -1923,6 +1923,25 @@ body {
         font-size: 50px;
     }
 
+    .page-banner {
+        width: auto;
+        height: 270px;
+        padding: 60px 8% 60px;
+        text-align: center;
+        background-image: url(../Image/coffeemachineheading.png);
+        background-size: cover;
+        background-position: center;
+    }
+
+    .page-banner h1{
+        font-size: 18px;
+    }
+
+    .page-banner p{
+        max-width: 350px;
+        font-size: 14px;
+    }
+
 }
 
 /* Mobile */
@@ -3035,7 +3054,8 @@ textarea {
         display: block;
         width: 100%;
         min-width: 0;
-        margin: 0;
+        /* margin: 0; */
+        margin-left: 60px;
         overflow-x: auto;
         overflow-y: hidden;
         scrollbar-width: none;
